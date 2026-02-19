@@ -1,0 +1,2816 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cardápio | Mistura Riopardense</title>
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --stroke:rgba(255,255,255,.10);
+      --text:#ffffff;
+      --muted:rgba(255,255,255,.70);
+      --brand:#ff7a00;
+      --brand2:#ffb000;
+      --danger:#ff4d6d;
+      --ok:#2ee59d;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --shadow2:0 16px 40px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% -20%, rgba(255,122,0,.16), transparent 50%),
+                  radial-gradient(1000px 600px at 110% 0%, rgba(255,176,0,.10), transparent 45%),
+                  var(--bg);
+      color:var(--text);
+    }
+
+    header{
+      position:sticky;top:0;z-index:5;
+      backdrop-filter: blur(10px);
+      background: rgba(10,10,10,.75);
+      border-bottom:1px solid var(--stroke);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 140px}
+    .head{
+      max-width:1100px;margin:0 auto;padding:14px 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(255,122,0,.25), rgba(255,176,0,.08));
+      border:1px solid rgba(255,122,0,.35);
+      display:grid;place-items:center;
+      box-shadow: var(--shadow);
+      flex:0 0 auto;
+    }
+    .brand h1{font-size:16px;margin:0;line-height:1.1}
+    .brand small{color:var(--muted);display:block;margin-top:2px;font-weight:700;letter-spacing:.2px}
+
+    .head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      border:none;cursor:pointer;
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:1000;
+      color:#0a0a0a;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: var(--shadow);
+    }
+    .btn.ghost{
+      background:transparent;color:var(--text);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+    .btn.danger{
+      background:transparent;color:var(--danger);
+      border:1px solid rgba(255,77,109,.35);
+    }
+    .btn.small{padding:8px 10px;border-radius:12px;font-weight:1000}
+    .btn.full{width:100%}
+    .btn.dim{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+
+    .topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+    .search{
+      flex:1 1 280px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+      font-weight:900;
+    }
+    .chip{
+      padding:10px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:1000;
+      white-space:nowrap;
+    }
+    .chip.active{border-color: rgba(255,122,0,.55);background: rgba(255,122,0,.12)}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+    @media (min-width:900px){ .grid{grid-template-columns: 1.15fr .85fr} }
+
+    .panel{
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .panel h2{
+      margin:0;
+      padding:14px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      font-size:14px;letter-spacing:.3px;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.85);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    .panel .content{padding:14px}
+
+    .pill{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color:rgba(255,255,255,.85);
+      font-weight:1000;
+      margin-top:10px;
+    }
+    .hint{color:var(--muted);font-size:12px;margin-top:8px}
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:12px 0}
+
+    .cat{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.18);
+      border-radius: 16px;
+      overflow:hidden;
+    }
+    .cat-head{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;
+      padding:12px 12px;
+      cursor:pointer;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .cat-title{font-weight:1100;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+    .cat-title .dot{width:10px;height:10px;border-radius:99px;background:var(--brand);box-shadow:0 0 0 4px rgba(255,122,0,.12)}
+    .cat-body{padding:12px;display:block}
+
+    .item{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      margin-top:10px;
+    }
+    .left{display:flex;gap:12px;align-items:center;min-width:0}
+    .thumb{
+      width:58px;height:58px;border-radius:16px;flex:0 0 auto;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.35);
+      overflow:hidden;
+      display:grid;place-items:center;
+    }
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .txt{min-width:0}
+    .name{font-weight:1100}
+    .desc{color:var(--muted);font-size:12px;margin-top:3px}
+    .price{font-weight:1100;margin-top:6px;color:rgba(255,255,255,.95)}
+    .right{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+    .qty{
+      display:flex;align-items:center;gap:8px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.28);
+      border-radius:14px;
+      padding:8px 10px;
+      font-weight:1100;
+    }
+    .mini{
+      width:34px;height:34px;border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:1100;
+    }
+    .mini.plus{background: rgba(255,122,0,.18);border-color: rgba(255,122,0,.35)}
+    .cartline{display:flex;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted);font-weight:900}
+    .cartline b{color:var(--text)}
+
+    .sticky{
+      position:fixed;left:0;right:0;bottom:0;z-index:10;
+      background: rgba(8,8,8,.85);
+      backdrop-filter: blur(10px);
+      border-top:1px solid rgba(255,255,255,.10);
+      padding:12px 14px;
+    }
+    .sticky-inner{
+      max-width:1100px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    }
+    .totalbox{display:flex;flex-direction:column;gap:2px}
+    .totalbox small{color:var(--muted);font-weight:900}
+    .totalbox .big{font-size:18px;font-weight:1200;letter-spacing:.2px}
+    .sticky-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    /* MODAL COM SCROLL OK */
+    .modal{
+      position:fixed;inset:0;z-index:20;
+      background: rgba(0,0,0,.72);
+      display:none;
+      padding:18px;
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal.show{display:block}
+    .sheet{
+      width:100%;
+      max-width: 820px;
+      margin: 18px auto;
+      background: #0f0f0f;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 22px;
+      box-shadow: var(--shadow2);
+      max-height: calc(100vh - 24px);
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+    .sheet header{
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0f0f0f;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .sheet .head2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px}
+    .sheet .head2 h3{margin:0;font-size:16px}
+    .sheet .body{
+      padding:14px;
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .row{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+    @media (min-width:720px){
+      .row.cols2{grid-template-columns:1fr 1fr}
+      .row.cols3{grid-template-columns:1.2fr .8fr .8fr}
+      .row.cols4{grid-template-columns:1.2fr .7fr .7fr .7fr}
+    }
+    label{display:block;color:var(--muted);font-weight:1000;font-size:12px;margin-bottom:6px}
+    input, select, textarea{
+      width:100%;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;
+      padding:12px 12px;
+      color:var(--text);
+      outline:none;
+      font-weight:900;
+    }
+    textarea{min-height:90px;resize:vertical}
+
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{
+      padding:10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);font-weight:1100;cursor:pointer
+    }
+    .tab.active{border-color:rgba(255,122,0,.55);background:rgba(255,122,0,.12)}
+    .admin-list{margin-top:12px;display:grid;gap:10px}
+    .admin-item{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius:16px;
+      padding:12px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+    @media (min-width:720px){ .admin-item{grid-template-columns: 1.2fr .8fr .8fr} }
+    .admin-item .title{font-weight:1200}
+    .admin-item .sub{color:var(--muted);font-size:12px;margin-top:4px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    table{width:100%;border-collapse:separate;border-spacing:0 8px}
+    th,td{font-size:12px;text-align:left;padding:10px 10px}
+    th{color:rgba(255,255,255,.75);font-weight:1000}
+    tr{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    tr td:first-child, tr th:first-child{border-top-left-radius:14px;border-bottom-left-radius:14px}
+    tr td:last-child, tr th:last-child{border-top-right-radius:14px;border-bottom-right-radius:14px}
+    .kpi{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+    @media(min-width:720px){.kpi{grid-template-columns:1fr 1fr 1fr}}
+    .kpicard{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius:16px;
+      padding:12px;
+    }
+    .kpicard .t{color:rgba(255,255,255,.75);font-weight:1000;font-size:12px}
+    .kpicard .v{font-weight:1200;margin-top:6px;font-size:18px}
+    .badge-ok{color:var(--ok);font-weight:1200}
+    .badge-warn{color:var(--brand2);font-weight:1200}
+    .badge-err{color:var(--danger);font-weight:1200}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div class="brand">
+      <div class="logo">🍔</div>
+      <div style="min-width:0">
+        <h1>Mistura Riopardense</h1>
+        <small id="mesaBadge">Delivery e Mesa</small>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="btn ghost" onclick="openSession()">Mesa/Entrega</button>
+
+      <!-- ✅ NOVO: cliente acompanhar comanda (só aparece no modo Mesa) -->
+      <button class="btn ghost" id="btnMyComanda" style="display:none" onclick="openMyComanda()">Minha Comanda</button>
+
+      <button class="btn ghost" onclick="openFinalize()">Finalizar</button>
+      <button class="btn ghost" onclick="openAdmin()">Painel Administrativo</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="topbar">
+    <input class="search" id="q" placeholder="Buscar item (ex: bacon, costela, coca...)" oninput="render()" />
+    <button class="chip active" id="chipAll" onclick="setCat('')">Todos</button>
+    <button class="chip" onclick="scrollToCats()">Categorias</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>
+        Cardápio
+        <span class="pill" id="pillStatus">🟡 Carregando...</span>
+      </h2>
+      <div class="content" id="menu"></div>
+    </section>
+
+    <aside class="panel">
+      <h2>
+        Carrinho
+        <span class="pill" id="pillCart">🛒 0 itens</span>
+      </h2>
+      <div class="content">
+        <div id="cartList"></div>
+        <div class="divider"></div>
+
+        <div class="cartline"><span>Subtotal</span><b>R$ <span id="sub">0,00</span></b></div>
+        <div class="cartline"><span>Taxa de entrega</span><b>R$ <span id="fee">0,00</span></b></div>
+        <div class="cartline"><span>Total</span><b>R$ <span id="tot">0,00</span></b></div>
+
+        <div class="divider"></div>
+        <button class="btn full" onclick="openFinalize()">Finalizar pedido</button>
+        <div class="hint">Pedido por mesa: use o link com <b>?mesa=5</b></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="sticky">
+  <div class="sticky-inner">
+    <div class="totalbox">
+      <small>Total do carrinho</small>
+      <div class="big">R$ <span id="tot2">0,00</span></div>
+    </div>
+    <div class="sticky-actions">
+      <button class="btn ghost" onclick="clearCart()">Limpar</button>
+      <button class="btn" onclick="openFinalize()">Finalizar no WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SESSÃO (MESA/DELIVERY/RETIRAR) -->
+<div class="modal" id="mSession">
+  <div class="sheet">
+    <header>
+      <div class="head2">
+        <h3>Mesa / Entrega</h3>
+        <button class="btn ghost" onclick="closeModal('mSession')">Fechar</button>
+      </div>
+    </header>
+    <div class="body">
+      <div class="hint">Defina o tipo do seu pedido. Se for mesa, a comanda fica acumulando por nome + número da mesa.</div>
+
+      <div class="row cols2">
+        <div>
+          <label>Seu nome</label>
+          <input id="sNome" placeholder="Ex: Pedro" />
+        </div>
+        <div>
+          <label>Tipo</label>
+          <select id="sTipo" onchange="onSessionTipoChange()">
+            <option value="delivery">Delivery</option>
+            <option value="mesa">Mesa (salão)</option>
+            <option value="retirar">Retirar no local</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row cols2">
+        <div>
+          <label>Mesa (se salão)</label>
+          <input id="sMesa" placeholder="Ex: 1" />
+          <div class="hint">Dica: você pode abrir por QR com <b>?mesa=1</b>.</div>
+        </div>
+        <div>
+          <label>Atalho</label>
+          <button class="btn dim full" onclick="useUrlMesa()">Usar mesa do QR</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="btn full" onclick="saveSession()">Salvar</button>
+
+      <!-- ✅ NOVO: sair da mesa sem apagar nome -->
+      <div style="margin-top:10px">
+        <button class="btn full danger" id="btnExitMesa" style="display:none" onclick="exitMesa()">Sair / Tirar Mesa</button>
+      </div>
+
+      <div class="hint">
+        Ao salvar em <b>Mesa</b>, qualquer produto adicionado no carrinho já entra automaticamente na comanda desta mesa (por seu nome).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADICIONAR / ACRÉSCIMOS -->
+<div class="modal" id="mAdd">
+  <div class="sheet">
+    <header>
+      <div class="head2">
+        <h3 id="addTitle">Adicionar</h3>
+        <button class="btn ghost" onclick="closeModal('mAdd')">Fechar</button>
+      </div>
+    </header>
+    <div class="body">
+      <div class="row cols2">
+        <div>
+          <label>Quantidade</label>
+          <div class="qty" style="justify-content:space-between">
+            <button class="mini" onclick="addQty(-1)">-</button>
+            <span id="addQty">1</span>
+            <button class="mini plus" onclick="addQty(+1)">+</button>
+          </div>
+        </div>
+        <div>
+          <label>Variação (se existir)</label>
+          <select id="addVariant"></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Acréscimos (opcionais)</label>
+          <div id="addExtras"></div>
+          <div class="hint">Marque o que desejar. Os valores somam no item.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Observações (ex: sem cebola, bem passado…)</label>
+          <textarea id="addObs" placeholder="Digite aqui..."></textarea>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <button class="btn full" onclick="confirmAdd()">Adicionar ao carrinho</button>
+      <div class="hint" id="addPreview"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FINALIZAR -->
+<div class="modal" id="mFinal">
+  <div class="sheet">
+    <header>
+      <div class="head2">
+        <h3>Finalizar pedido</h3>
+        <button class="btn ghost" onclick="closeModal('mFinal')">Fechar</button>
+      </div>
+    </header>
+    <div class="body">
+
+      <div class="row cols2">
+        <div>
+          <label>Nome</label>
+          <input id="fNome" placeholder="Seu nome" />
+        </div>
+        <div>
+          <label>Telefone (opcional)</label>
+          <input id="fTel" placeholder="(DDD) ..." />
+        </div>
+      </div>
+
+      <div class="row cols2">
+        <div>
+          <label>Tipo de pedido</label>
+          <select id="fTipo" onchange="renderFinalizeMode()">
+            <option value="delivery">Delivery</option>
+            <option value="mesa">Mesa (salão)</option>
+            <option value="retirar">Retirar no local</option>
+          </select>
+        </div>
+        <div>
+          <label>Mesa (se for salão)</label>
+          <input id="fMesa" placeholder="Ex: 5" />
+        </div>
+      </div>
+
+      <div id="deliveryBox">
+        <div class="row cols2">
+          <div>
+            <label>Endereço (Rua/Avenida)</label>
+            <input id="fRua" placeholder="Rua..." />
+          </div>
+          <div>
+            <label>Número</label>
+            <input id="fNum" placeholder="Número" />
+          </div>
+        </div>
+
+        <div class="row cols2">
+          <div>
+            <label>Bairro</label>
+            <input id="fBairro" placeholder="Bairro" />
+          </div>
+          <div>
+            <label>Cidade</label>
+            <input id="fCidade" placeholder="Cidade" />
+          </div>
+        </div>
+
+        <div class="row cols2">
+          <div>
+            <label>Ponto de referência (opcional)</label>
+            <input id="fRef" placeholder="Ex: perto do mercado..." />
+          </div>
+          <div>
+            <label>Distância (km) — se GPS negar, digite manual</label>
+            <input id="fKm" placeholder="Ex: 3.2" inputmode="decimal" oninput="updateFeeFromKm()" />
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button class="btn" onclick="getGeo()">Calcular por GPS</button>
+          <button class="btn dim" onclick="fillKmPrompt()">Digitar KM</button>
+        </div>
+
+        <div class="hint" id="geoStatus">Use “Calcular por GPS” para taxa automática.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row cols2">
+        <div>
+          <label>Forma de pagamento</label>
+          <select id="fPag">
+            <option>Pix</option>
+            <option>Dinheiro</option>
+            <option>Cartão</option>
+          </select>
+        </div>
+        <div>
+          <label>Troco para (se dinheiro)</label>
+          <input id="fTroco" placeholder="Ex: 50,00" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Observações gerais</label>
+          <textarea id="fObs" placeholder="Ex: chamar no portão, sem guardanapo..."></textarea>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <button class="btn full" onclick="sendWhats()">Enviar pedido no WhatsApp</button>
+      <div class="hint">O WhatsApp vai abrir com o texto do pedido pronto.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ MODAL: MINHA COMANDA (CLIENTE) -->
+<div class="modal" id="mMyComanda">
+  <div class="sheet">
+    <header>
+      <div class="head2">
+        <h3>Minha Comanda</h3>
+        <button class="btn ghost" onclick="closeModal('mMyComanda')">Fechar</button>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="pill" id="myComandaHeader">—</div>
+
+      <div class="divider"></div>
+
+      <div id="myComandaList"></div>
+
+      <div class="divider"></div>
+
+      <div class="cartline">
+        <span>Total</span>
+        <b>R$ <span id="myComandaTotal">0,00</span></b>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="admin-actions">
+        <button class="btn dim" onclick="renderMyComanda()">Atualizar</button>
+        <button class="btn dim" onclick="openSession()">Trocar / Tirar Mesa</button>
+        <button class="btn danger" onclick="closeMesaClient()">Fechar Mesa</button>
+      </div>
+
+      <div class="hint">
+        A comanda aparece quando você está em <b>Mesa</b> e com <b>Nome</b> definido.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADMIN -->
+<div class="modal" id="mAdmin">
+  <div class="sheet">
+    <header>
+      <div class="head2">
+        <h3>Painel Administrativo</h3>
+        <button class="btn ghost" onclick="closeModal('mAdmin')">Fechar</button>
+      </div>
+    </header>
+
+    <div class="body">
+      <div id="adminLoginBox">
+        <label>Senha do painel</label>
+        <input id="aPass" type="password" placeholder="Senha" />
+        <div class="admin-actions">
+          <button class="btn" onclick="adminLogin()">Entrar</button>
+          <button class="btn dim" onclick="alert('Se você nunca trocou: senha padrão 1234. Se já trocou, use a senha atual definida no Admin > Entrega.')">Esqueci</button>
+        </div>
+        <div class="hint">Se nunca trocou a senha, a padrão é <b>1234</b>. Você pode mudar em <b>Admin &gt; Entrega</b>.</div>
+      </div>
+
+      <div id="adminPanelBox" style="display:none">
+        <div class="tabs">
+          <div class="tab active" id="tabProdutos" onclick="setAdminTab('produtos')">Produtos</div>
+          <div class="tab" id="tabCategorias" onclick="setAdminTab('categorias')">Categorias</div>
+          <div class="tab" id="tabInsumos" onclick="setAdminTab('insumos')">Insumos</div>
+          <div class="tab" id="tabCompras" onclick="setAdminTab('compras')">Compras</div>
+          <div class="tab" id="tabGastos" onclick="setAdminTab('gastos')">Gastos</div>
+          <div class="tab" id="tabRelatorios" onclick="setAdminTab('relatorios')">Relatórios</div>
+          <div class="tab" id="tabPedidosMesa" onclick="setAdminTab('pedidosMesa')">Pedidos Mesa</div>
+          <div class="tab" id="tabEntrega" onclick="setAdminTab('entrega')">Entrega</div>
+          <div class="tab" id="tabBackup" onclick="setAdminTab('backup')">Backup</div>
+        </div>
+
+        <!-- PRODUTOS -->
+        <div id="adminTab_produtos" style="margin-top:12px">
+          <div class="hint">Produtos do cardápio + controle de preço/estoque/imagem e <b>Ficha Técnica</b> (insumos usados por produto).</div>
+          <div class="admin-actions">
+            <button class="btn" onclick="addNewProduct()">+ Novo Produto</button>
+            <button class="btn dim" onclick="render();renderAdminProducts()">Atualizar</button>
+          </div>
+          <div class="admin-list" id="aList"></div>
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div id="adminTab_categorias" style="display:none;margin-top:12px">
+          <div class="hint">Crie categorias e use nos produtos. (Não apaga produtos automaticamente.)</div>
+
+          <div class="row cols2">
+            <div>
+              <label>Nova categoria</label>
+              <input id="catName" placeholder="Ex: Lanches" />
+            </div>
+            <div style="display:flex;align-items:end;gap:10px">
+              <button class="btn" onclick="addCategory()">Adicionar</button>
+              <button class="btn dim" onclick="renderCategories()">Atualizar</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div id="catList"></div>
+        </div>
+
+        <!-- INSUMOS -->
+        <div id="adminTab_insumos" style="display:none;margin-top:12px">
+          <div class="hint">Cadastre insumos com unidade e custo. Estoque e custo médio são atualizados automaticamente pelas compras.</div>
+
+          <div class="row cols4">
+            <div>
+              <label>Insumo</label>
+              <input id="inNome" placeholder="Ex: Queijo mussarela" />
+            </div>
+            <div>
+              <label>Unidade</label>
+              <select id="inUn">
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="l">L</option>
+                <option value="ml">ml</option>
+                <option value="un">un</option>
+              </select>
+            </div>
+            <div>
+              <label>Estoque inicial</label>
+              <input id="inEst" inputmode="decimal" placeholder="Ex: 2" />
+            </div>
+            <div>
+              <label>Custo total do estoque (R$)</label>
+              <input id="inCost" inputmode="decimal" placeholder="Ex: 60" />
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="btn" onclick="addInsumo()">Adicionar Insumo</button>
+            <button class="btn dim" onclick="renderInsumos()">Atualizar</button>
+          </div>
+
+          <div class="divider"></div>
+          <div id="insumosList"></div>
+        </div>
+
+        <!-- COMPRAS -->
+        <div id="adminTab_compras" style="display:none;margin-top:12px">
+          <div class="hint">Registre compras de insumos (entrada). Isso aumenta estoque e recalcula o <b>custo médio</b>.</div>
+
+          <div class="row cols4">
+            <div>
+              <label>Insumo</label>
+              <select id="compInsumo"></select>
+            </div>
+            <div>
+              <label>Quantidade</label>
+              <input id="compQtd" inputmode="decimal" placeholder="Ex: 1.5" />
+            </div>
+            <div>
+              <label>Unidade</label>
+              <select id="compUn">
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="l">L</option>
+                <option value="ml">ml</option>
+                <option value="un">un</option>
+              </select>
+            </div>
+            <div>
+              <label>Valor total (R$)</label>
+              <input id="compTotal" inputmode="decimal" placeholder="Ex: 45" />
+            </div>
+          </div>
+
+          <div class="admin-actions">
+            <button class="btn" onclick="addCompra()">Registrar compra</button>
+            <button class="btn dim" onclick="renderCompras()">Atualizar</button>
+          </div>
+
+          <div class="divider"></div>
+          <div id="comprasList"></div>
+        </div>
+
+        <!-- GASTOS -->
+        <div id="adminTab_gastos" style="display:none;margin-top:12px">
+          <div class="hint">Cadastre gastos fixos/variáveis. Aqui soma tudo para você ter visão do custo total do mês.</div>
+
+          <div class="row cols3">
+            <div>
+              <label>Descrição</label>
+              <input id="gDesc" placeholder="Ex: Gás, energia, aluguel..." />
+            </div>
+            <div>
+              <label>Categoria</label>
+              <select id="gCat">
+                <option>Fixo</option>
+                <option>Variável</option>
+                <option>Imposto</option>
+                <option>Manutenção</option>
+                <option>Outros</option>
+              </select>
+            </div>
+            <div>
+              <label>Valor (R$)</label>
+              <input id="gVal" inputmode="decimal" placeholder="Ex: 120" />
+            </div>
+          </div>
+
+          <div class="admin-actions">
+            <button class="btn" onclick="addGasto()">Adicionar gasto</button>
+            <button class="btn dim" onclick="renderGastos()">Atualizar</button>
+          </div>
+
+          <div class="divider"></div>
+          <div id="gastosList"></div>
+        </div>
+
+        <!-- RELATÓRIOS -->
+        <div id="adminTab_relatorios" style="display:none;margin-top:12px">
+          <div class="hint">Custo de insumos e lucro bruto por produto (Preço - Custo insumos). Gastos totais aparecem separado.</div>
+
+          <div class="kpi">
+            <div class="kpicard">
+              <div class="t">Total de insumos (estoque ao custo médio)</div>
+              <div class="v" id="kpiEstoque">R$ 0,00</div>
+            </div>
+            <div class="kpicard">
+              <div class="t">Gastos cadastrados</div>
+              <div class="v" id="kpiGastos">R$ 0,00</div>
+            </div>
+            <div class="kpicard">
+              <div class="t">Produtos com ficha técnica</div>
+              <div class="v" id="kpiFichas">0</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div id="relatorioProdutos"></div>
+        </div>
+
+        <!-- ✅ PEDIDOS MESA (ADMIN) -->
+        <div id="adminTab_pedidosMesa" style="display:none;margin-top:12px">
+          <div class="hint">
+            Acompanhe em tempo real o consumo por mesa e por nome. Atualiza automaticamente quando pedidos entram na comanda.
+          </div>
+
+          <div class="admin-actions">
+            <button class="btn dim" onclick="renderPedidosMesa(true)">Atualizar</button>
+            <button class="btn danger" onclick="resetMesas()">Resetar mesas (apaga comandas)</button>
+          </div>
+
+          <div class="divider"></div>
+          <div id="pedidosMesaBox"></div>
+        </div>
+
+        <!-- ENTREGA -->
+        <div id="adminTab_entrega" style="display:none;margin-top:12px">
+          <div class="row cols3">
+            <div>
+              <label>WhatsApp (DDI+DDD+número)</label>
+              <input id="cWhats" placeholder="5519..." />
+            </div>
+            <div>
+              <label>Base da entrega (R$)</label>
+              <input id="cBase" inputmode="decimal" />
+            </div>
+            <div>
+              <label>Preço por KM (R$)</label>
+              <input id="cPerKm" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="row cols2">
+            <div>
+              <label>Lat do trailer</label>
+              <input id="cLat" inputmode="decimal" placeholder="-21.5..." />
+            </div>
+            <div>
+              <label>Lng do trailer</label>
+              <input id="cLng" inputmode="decimal" placeholder="-46.8..." />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row cols2">
+            <div>
+              <label>Tabela de taxa por KM (faixas)</label>
+              <textarea id="cTiers" placeholder="Ex:
+3=8
+6=10"></textarea>
+              <div class="hint">Formato: <b>KM=VALOR</b> (uma linha por faixa). Ex: 3=8 significa até 3 km cobra R$ 8. Se deixar vazio, usa Base + por KM.</div>
+            </div>
+
+            <div>
+              <label>Adicional por KM após o maior KM (opcional)</label>
+              <input id="cExtraAfter" inputmode="decimal" placeholder="Ex: 2.00" />
+              <div class="hint">Se passar do maior KM do tiers, soma (km - maxKm) × adicional. Se 0, volta para Base + por KM.</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row cols2">
+            <div>
+              <label>Alterar senha do Painel (Admin)</label>
+              <input id="curPass" type="password" placeholder="Senha atual" />
+              <div style="height:10px"></div>
+              <input id="newPass" type="password" placeholder="Nova senha" />
+              <div style="height:10px"></div>
+              <input id="newPass2" type="password" placeholder="Confirmar nova senha" />
+              <div class="admin-actions" style="margin-top:10px">
+                <button class="btn" onclick="changeAdminPass()">Salvar nova senha</button>
+              </div>
+              <div class="hint">A senha fica salva neste aparelho (localStorage). Se trocar de celular/PC, precisa configurar lá também.</div>
+            </div>
+
+            <div>
+              <label>Dica</label>
+              <div class="hint">
+                - Se você preencher as faixas, a taxa passa a ser <b>fixa por faixa</b>.<br/>
+                - Se o KM ultrapassar a última faixa, você decide: usa <b>Adicional</b> ou deixa 0 para cair no cálculo antigo.<br/>
+                - As coordenadas ajudam o GPS calcular KM.
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-actions">
+            <button class="btn" onclick="saveConfig()">Salvar Configurações</button>
+            <button class="btn dim" onclick="alert('Abra o Google Maps no ponto do trailer e compartilhe o link. No link aparece lat,lng.')">Como pegar coordenadas</button>
+          </div>
+          <div class="hint">Com coordenadas, o GPS calcula a distância aproximada (linha reta). Para rota exata por ruas, depois podemos integrar API.</div>
+        </div>
+
+        <!-- BACKUP -->
+        <div id="adminTab_backup" style="display:none;margin-top:12px">
+          <div class="admin-actions">
+            <button class="btn" onclick="exportJSON()">Exportar JSON</button>
+            <button class="btn dim" onclick="importJSON()">Importar JSON</button>
+            <button class="btn danger" onclick="resetAll()">Resetar tudo</button>
+          </div>
+          <div class="hint">Exporta tudo (produtos + config + categorias + insumos + compras + gastos + fichas técnicas + mesas/comandas).</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   BASE / UTIL
+========================================================= */
+const STORAGE_KEY = "mistura_cardapio_erp_v1";
+const SESSION_KEY = "mistura_session_v1";
+
+// ✅ senha vem do config (editável no painel)
+function getAdminPass(){
+  return (state?.config?.adminPass || "1234").toString();
+}
+
+function escapeXml(s){ return String(s||"").replace(/[<>&'"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c])); }
+function money(n){ return (Number(n||0)).toFixed(2).replace(".",","); }
+function num(v){ return Number(String(v||"").replace(",",".") || 0); }
+function rid(){
+  try{ return crypto.randomUUID(); }catch(e){ return "id_"+Math.random().toString(16).slice(2)+Date.now().toString(16); }
+}
+function svgDataUri(emoji, title){
+  const svg = `<?xml version='1.0' encoding='UTF-8'?>
+  <svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'>
+    <defs>
+      <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+        <stop offset='0' stop-color='rgba(255,122,0,.28)'/>
+        <stop offset='1' stop-color='rgba(255,176,0,.10)'/>
+      </linearGradient>
+    </defs>
+    <rect width='240' height='240' rx='32' fill='rgba(12,12,12,1)'/>
+    <rect x='10' y='10' width='220' height='220' rx='28' fill='url(#g)' stroke='rgba(255,255,255,.10)'/>
+    <text x='50%' y='52%' text-anchor='middle' dominant-baseline='middle' font-size='96'>${emoji}</text>
+    <text x='50%' y='80%' text-anchor='middle' font-family='Arial' font-size='16' fill='rgba(255,255,255,.85)'>${escapeXml(title).slice(0,18)}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function defaultExtrasFor(cat){
+  const base = [
+    {name:"Queijo", price:3},
+    {name:"Bacon", price:5},
+    {name:"Catupiry", price:4},
+    {name:"Cheddar", price:4},
+    {name:"Ovo", price:3}
+  ];
+  if(cat === "Bebidas") return [];
+  if(cat === "Pastel" || cat === "Pastel Doce") return [
+    {name:"Queijo extra", price:3},
+    {name:"Catupiry extra", price:4}
+  ];
+  if(cat === "Batata Frita" || cat === "Batata Recheada" || cat === "Panquecas") return [
+    {name:"Queijo extra", price:4},
+    {name:"Bacon extra", price:5},
+    {name:"Catupiry extra", price:4}
+  ];
+  return base;
+}
+function mk(cat,name,price,desc,emoji){
+  return { id:rid(), cat, name, desc, price, variants:null, img:svgDataUri(emoji,name), stock:"", extras:defaultExtrasFor(cat) };
+}
+function mkVar(cat,name,variants,desc,emoji){
+  return { id:rid(), cat, name, desc, price:null, variants, img:svgDataUri(emoji,name), stock:"", extras:defaultExtrasFor(cat) };
+}
+
+/* =========================================================
+   UNIDADES / CONVERSÃO (para custo exato)
+========================================================= */
+function unitType(u){
+  if(u==="kg"||u==="g") return "mass";
+  if(u==="l"||u==="ml") return "vol";
+  return "unit";
+}
+function toBaseQty(q,u){
+  q = num(q);
+  if(u==="kg") return q*1000;     // g
+  if(u==="g")  return q;
+  if(u==="l")  return q*1000;     // ml
+  if(u==="ml") return q;
+  if(u==="un") return q;
+  return q;
+}
+function baseUnit(u){
+  const t = unitType(u);
+  return t==="mass" ? "g" : t==="vol" ? "ml" : "un";
+}
+function fromBaseQty(qBase, u){
+  qBase = num(qBase);
+  if(u==="kg") return qBase/1000;
+  if(u==="g")  return qBase;
+  if(u==="l")  return qBase/1000;
+  if(u==="ml") return qBase;
+  if(u==="un") return qBase;
+  return qBase;
+}
+
+/* =========================================================
+   STATE
+========================================================= */
+const DEFAULT_STATE = {
+  config: {
+    whats: "5519994498400",
+    baseFee: 2.00,
+    perKm: 2.00,
+    storeLat: null,
+    storeLng: null,
+
+    adminPass: "1234",
+    deliveryTiers: [],
+    extraPerKmAfterMax: 0
+  },
+  categories: ["Lanches","Bauru","Pastel","Pastel Doce","Panquecas","Batata Recheada","Batata Frita","Bebidas"],
+  products: [
+    mk("Lanches","X Burger",16,"Hambúrguer, queijo e maionese","🍔"),
+    mk("Lanches","X Salada",16,"Hambúrguer, queijo, maionese, alface e tomate","🥬"),
+    mk("Lanches","X Milho",18,"Hambúrguer, queijo, maionese, milho, alface e tomate","🌽"),
+    mk("Lanches","X Egg",18,"Hambúrguer, queijo, maionese, ovo, alface e tomate","🍳"),
+    mk("Lanches","X Saladão",18,"Hambúrguer, queijo, presunto, maionese, alface e tomate","🥗"),
+    mk("Lanches","X Catupiry",20,"Hambúrguer, queijo, catupiry, maionese, alface e tomate","🧀"),
+    mk("Lanches","X Americano",22,"Hambúrguer, queijo, ovo, presunto, maionese, alface e tomate","🇺🇸"),
+    mk("Lanches","X Bacon",20,"Hambúrguer, queijo, bacon, maionese, alface e tomate","🥓"),
+    mk("Lanches","X Tudo",25,"Hambúrguer, queijo, ovo, presunto, bacon, catupiry, milho, maionese, alface e tomate","🔥"),
+
+    mk("Bauru","Bauru de Lombo",28,"Lombo, queijo, maionese, alface e tomate","🥪"),
+    mk("Bauru","Bauru de Frango",28,"Filé de frango, queijo, maionese, alface e tomate","🍗"),
+    mk("Bauru","Lanche de Pernil",28,"Pernil, queijo, vinagrete e rúcula","🐖"),
+    mk("Bauru","Bauru de Linguiça",32,"Linguiça, queijo, presunto, ovos, vinagrete, rúcula, tomate e maionese","🌭"),
+    mk("Bauru","Lanche de Costela",28,"Costela, queijo, maionese, rúcula e tomate","🍖"),
+
+    mkVar("Pastel","Carne",{pequeno:8, medio:9, grande:16},"Carne e azeitonas","🥟"),
+    mkVar("Pastel","Frango",{pequeno:8, medio:9, grande:16},"Frango, milho e catupiry","🐔"),
+    mkVar("Pastel","Palmito",{pequeno:8, medio:9, grande:16},"Palmito e catupiry","🌴"),
+    mkVar("Pastel","Queijo",{pequeno:8, medio:9, grande:16},"Queijo","🧀"),
+    mkVar("Pastel","4 Queijos",{pequeno:8, medio:9, grande:16},"Mussarela, catupiry, parmesão e provolone","🧀"),
+    mkVar("Pastel","Calabresa",{pequeno:8, medio:9, grande:16},"Calabresa, mussarela, azeitona e orégano","🌶️"),
+    mkVar("Pastel","Pizza",{pequeno:8, medio:9, grande:16},"Mussarela, presunto, tomate e orégano","🍕"),
+    mkVar("Pastel","Brócolis",{pequeno:8, medio:9, grande:16},"Brócolis, mussarela e bacon","🥦"),
+    mkVar("Pastel","Rúcula",{pequeno:8, medio:9, grande:16},"Rúcula, mussarela e vinagrete","🥬"),
+    mkVar("Pastel","Costela",{pequeno:8, medio:9, grande:16},"Costela e mussarela","🍖"),
+
+    mk("Pastel Doce","Romeu e Julieta",8,"Goiabada, queijo e canela em pó","🍬"),
+    mk("Pastel Doce","Churros",8,"Doce de leite, açúcar com canela em pó","🍩"),
+    mk("Pastel Doce","Brigadeiro",8,"Brigadeiro","🍫"),
+    mk("Pastel Doce","Mineirinha",8,"Doce de leite, queijo e canela em pó","🧡"),
+    mk("Pastel Doce","Beijinho",8,"Coco e leite condensado","🥥"),
+    mk("Pastel Doce","Chocolate com Morango",8,"Chocolate ao leite e morango","🍓"),
+    mk("Pastel Doce","Chocolate com Banana",8,"Chocolate ao leite e banana","🍌"),
+    mk("Pastel Doce","Kit Kat",8,"Chocolate ao leite e Kit Kat","🍫"),
+    mk("Pastel Doce","Brasileirinho",8,"Doce de leite com banana","🇧🇷"),
+
+    mk("Panquecas","Carne",30,"Carne, azeitonas, mussarela e molho vermelho","🥞"),
+    mk("Panquecas","Frango",30,"Frango, milho, catupiry, mussarela e molho vermelho","🐔"),
+    mk("Panquecas","Palmito",30,"Palmito, catupiry, mussarela e molho vermelho","🌴"),
+    mk("Panquecas","Calabresa",30,"Calabresa, cebola, azeitona, mussarela e molho vermelho","🌶️"),
+    mk("Panquecas","Presunto e Queijo",30,"Mussarela, presunto, catupiry e molho vermelho","🧀"),
+    mk("Panquecas","Brócolis",30,"Brócolis, catupiry, mussarela, bacon e molho vermelho","🥦"),
+    mk("Panquecas","4 Queijos",30,"Mussarela, catupiry, provolone, parmesão e molho vermelho","🧀"),
+    mk("Panquecas","Portuguesa",36,"Mussarela, presunto, ovo, ervilha, cebola, bacon e molho vermelho","🇵🇹"),
+
+    mk("Batata Recheada","Frango",30,"Frango, mussarela, catupiry e bacon","🍗"),
+    mk("Batata Recheada","Palmito",30,"Palmito, mussarela, catupiry e bacon","🌴"),
+    mk("Batata Recheada","4 Queijos",30,"Mussarela, catupiry, parmesão, provolone e bacon","🧀"),
+    mk("Batata Recheada","Brócolis",30,"Brócolis, mussarela, catupiry e bacon","🥦"),
+    mk("Batata Recheada","Carne",30,"Carne moída, mussarela, catupiry e bacon","🍖"),
+    mk("Batata Recheada","Calabresa",30,"Calabresa, cebola, azeitona, catupiry, mussarela e bacon","🌶️"),
+    mk("Batata Recheada","Strogonoff de Carne",30,"Carne, cogumelo, catupiry, mussarela e bacon","🍄"),
+    mk("Batata Recheada","Strogonoff de Frango",30,"Frango, milho, catupiry, mussarela e bacon","🍲"),
+    mk("Batata Recheada","Portuguesa",36,"Mussarela, presunto, ovo, ervilha, cebola, catupiry e bacon","🇵🇹"),
+    mk("Batata Recheada","Costela",30,"Costela, cebola, mussarela, catupiry e bacon","🍖"),
+
+    mk("Batata Frita","Tradicional",17,"Batata e sal","🍟"),
+    mk("Batata Frita","Costela",27,"Costela desfiada, molho de tomate, catupiry e queijo","🍖"),
+    mk("Batata Frita","Brócolis",28,"Brócolis, catupiry, queijo e bacon","🥦"),
+    mk("Batata Frita","Frango",28,"Frango desfiado, catupiry, milho e queijo","🍗"),
+    mk("Batata Frita","Strogonoff de Carne",28,"Strogonoff de carne, catupiry e queijo","🍲"),
+    mk("Batata Frita","Bacon",27,"Bacon, cheddar ou catupiry","🥓"),
+    mk("Batata Frita","Calabresa",28,"Calabresa, cebola, cheddar e queijo","🌶️"),
+
+    mk("Bebidas","Coca Cola 2L",18,"Refrigerante 2 litros","🥤"),
+    mk("Bebidas","Fanta 2L",13,"Refrigerante 2 litros","🧃"),
+    mk("Bebidas","Guaraná Antarctica 2L",13,"Refrigerante 2 litros","🧉"),
+    mk("Bebidas","Guaraná Antarctica 1L",7,"Refrigerante 1 litro","🧉"),
+    mk("Bebidas","Coca Cola Lata 350ml",6,"Lata 350ml","🥤"),
+    mk("Bebidas","Coca Cola Zero Lata 350ml",6,"Lata 350ml","🥤"),
+    mk("Bebidas","Fanta Lata 350ml",6,"Lata 350ml","🧃"),
+    mk("Bebidas","Guaraná Antarctica Lata 350ml",6,"Lata 350ml","🧉"),
+    mk("Bebidas","Suco Polpa Frutas 400ml",8,"Suco 400ml","🍹"),
+    mk("Bebidas","Água Natural 500ml",3.5,"Água 500ml","💧"),
+    mk("Bebidas","Água com Gás 500ml",4.5,"Água 500ml","💧")
+  ],
+  // ERP
+  insumos: [],
+  compras: [],
+  gastos: [],
+  fichas: {},
+
+  // ✅ NOVO: mesas/comandas (admin acompanha)
+  mesas: {} // { "1": {open:true, createdAt, updatedAt, people:{ "Pedro":{items:[], total} }, totalMesa } }
+};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    const parsed = JSON.parse(raw);
+    if(!parsed || !parsed.products || !parsed.config) return null;
+
+    parsed.categories = parsed.categories || [...new Set(parsed.products.map(p=>p.cat))];
+    parsed.insumos = parsed.insumos || [];
+    parsed.compras = parsed.compras || [];
+    parsed.gastos = parsed.gastos || [];
+    parsed.fichas = parsed.fichas || {};
+    parsed.mesas = parsed.mesas || {};
+
+    parsed.config.adminPass = (parsed.config.adminPass || "1234").toString();
+    parsed.config.deliveryTiers = parsed.config.deliveryTiers || [];
+    parsed.config.extraPerKmAfterMax = (parsed.config.extraPerKmAfterMax ?? 0);
+
+    return parsed;
+  }catch(e){ return null; }
+}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+let state = loadState() || structuredClone(DEFAULT_STATE);
+
+/* =========================================================
+   SESSION (CLIENTE)
+========================================================= */
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return { nome:"", tipo:"delivery", mesa:"" };
+    const s = JSON.parse(raw);
+    return { nome:(s.nome||""), tipo:(s.tipo||"delivery"), mesa:(s.mesa||"") };
+  }catch(e){
+    return { nome:"", tipo:"delivery", mesa:"" };
+  }
+}
+function saveSessionLocal(s){
+  localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+}
+let session = loadSession();
+
+/* QR: se veio com ?mesa=5, sugere modo mesa automaticamente */
+const urlMesa = new URLSearchParams(location.search).get("mesa");
+if(urlMesa){
+  if(!session.tipo || session.tipo==="delivery") session.tipo = "mesa";
+  if(!session.mesa) session.mesa = String(urlMesa);
+  saveSessionLocal(session);
+}
+
+/* =========================================================
+   MODAL helpers
+========================================================= */
+function showModal(id){ document.getElementById(id).classList.add("show"); }
+function closeModal(id){ document.getElementById(id).classList.remove("show"); }
+
+/* =========================================================
+   UI SESSION
+========================================================= */
+function updateSessionUI(){
+  const badge = document.getElementById("mesaBadge");
+  const btnMy = document.getElementById("btnMyComanda");
+  const btnExit = document.getElementById("btnExitMesa");
+
+  if(session.tipo==="mesa"){
+    const mesaNum = session.mesa || (urlMesa?String(urlMesa):"1");
+    badge.textContent = `Mesa ${mesaNum} • ${session.nome ? session.nome : "Sem nome"}`;
+    if(btnMy) btnMy.style.display = "inline-block";
+    if(btnExit) btnExit.style.display = "block";
+  } else if(session.tipo==="retirar"){
+    badge.textContent = `Retirar no local • ${session.nome ? session.nome : "Sem nome"}`;
+    if(btnMy) btnMy.style.display = "none";
+    if(btnExit) btnExit.style.display = "none";
+  } else {
+    badge.textContent = `Delivery • ${session.nome ? session.nome : "Sem nome"}`;
+    if(btnMy) btnMy.style.display = "none";
+    if(btnExit) btnExit.style.display = "none";
+  }
+}
+updateSessionUI();
+
+function openSession(){
+  document.getElementById("sNome").value = session.nome || "";
+  document.getElementById("sTipo").value = session.tipo || "delivery";
+  document.getElementById("sMesa").value = session.mesa || (urlMesa?String(urlMesa):"");
+  onSessionTipoChange();
+  showModal("mSession");
+}
+function onSessionTipoChange(){
+  const tipo = document.getElementById("sTipo").value;
+  const mesaBox = document.getElementById("sMesa");
+  mesaBox.disabled = (tipo!=="mesa");
+  const btnExit = document.getElementById("btnExitMesa");
+  if(btnExit) btnExit.style.display = (tipo==="mesa" && (session.tipo==="mesa")) ? "block" : "none";
+}
+function useUrlMesa(){
+  if(!urlMesa) return alert("Este link não tem ?mesa=... no final.");
+  document.getElementById("sTipo").value = "mesa";
+  document.getElementById("sMesa").value = String(urlMesa);
+  onSessionTipoChange();
+}
+function saveSession(){
+  const nome = (document.getElementById("sNome").value||"").trim();
+  const tipo = document.getElementById("sTipo").value;
+  let mesa = (document.getElementById("sMesa").value||"").trim();
+
+  if(tipo==="mesa"){
+    mesa = mesa || (urlMesa?String(urlMesa):"1");
+    if(!nome){
+      alert("Para Mesa, preencha seu nome (para comanda por nome).");
+      return;
+    }
+  }
+
+  session.nome = nome;
+  session.tipo = tipo;
+  session.mesa = (tipo==="mesa") ? mesa : "";
+
+  saveSessionLocal(session);
+  updateSessionUI();
+  closeModal("mSession");
+}
+
+/* ✅ sair/tirar mesa (cliente) */
+function exitMesa(){
+  if(!confirm("Sair da mesa e voltar para Delivery?")) return;
+  session.tipo = "delivery";
+  session.mesa = "";
+  saveSessionLocal(session);
+  updateSessionUI();
+  closeModal("mSession");
+}
+
+/* =========================================================
+   COMANDA / MESAS (STATE)
+========================================================= */
+function ensureMesa(mesaNum){
+  const m = String(mesaNum || "1");
+  state.mesas = state.mesas || {};
+  if(!state.mesas[m]){
+    state.mesas[m] = {
+      open: true,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      people: {},
+      totalMesa: 0
+    };
+  }
+  if(state.mesas[m].open !== true) state.mesas[m].open = true;
+  return state.mesas[m];
+}
+function ensurePerson(mesaObj, nome){
+  mesaObj.people = mesaObj.people || {};
+  if(!mesaObj.people[nome]){
+    mesaObj.people[nome] = { items: [], total: 0 };
+  }
+  return mesaObj.people[nome];
+}
+function recomputeMesaTotals(mesaObj){
+  let totalMesa = 0;
+  Object.values(mesaObj.people||{}).forEach(p=>{
+    p.total = (p.items||[]).reduce((s,i)=> s + num(i.unitPrice)*num(i.qty), 0);
+    totalMesa += p.total;
+  });
+  mesaObj.totalMesa = totalMesa;
+  mesaObj.updatedAt = Date.now();
+}
+function addItemToMesaComanda(item){
+  if(session.tipo!=="mesa") return;
+
+  const nome = (session.nome||"").trim();
+  if(!nome) return; // mesa precisa nome (valida no saveSession)
+
+  const mesaNum = String(session.mesa || (urlMesa?String(urlMesa):"1"));
+  const mesaObj = ensureMesa(mesaNum);
+  const person = ensurePerson(mesaObj, nome);
+
+  // adiciona como linha (mantém detalhes/observação)
+  person.items.push({
+    id: rid(),
+    ts: Date.now(),
+    title: item.title,
+    detail: item.detail||"",
+    qty: num(item.qty||1),
+    unitPrice: num(item.unitPrice||0)
+  });
+
+  recomputeMesaTotals(mesaObj);
+  saveState();
+
+  // se admin estiver aberto na aba pedidos mesa, atualiza
+  if(adminLogged && adminTab==="pedidosMesa"){
+    renderPedidosMesa(false);
+  }
+}
+
+/* =========================================================
+   CARDÁPIO / CARRINHO
+========================================================= */
+let cart = [];
+let filterCat = "";
+let addCtx = null;
+
+function scrollToCats(){ window.scrollTo({top:140, behavior:"smooth"}); }
+function setCat(cat){ filterCat = cat || ""; render(); }
+
+function render(){
+  const q = (document.getElementById("q").value||"").trim().toLowerCase();
+  const menu = document.getElementById("menu");
+  const status = document.getElementById("pillStatus");
+  status.innerHTML = `🟢 Online`;
+  menu.innerHTML = "";
+
+  document.getElementById("chipAll").classList.toggle("active", !filterCat);
+
+  // garante categorias atualizadas
+  state.categories = state.categories || [...new Set(state.products.map(p=>p.cat))];
+
+  const cats = state.categories.slice();
+
+  cats.forEach(cat=>{
+    const items = state.products
+      .filter(p=>p.cat===cat)
+      .filter(p=>!filterCat || p.cat===filterCat)
+      .filter(p=>{
+        if(!q) return true;
+        return (p.name+" "+(p.desc||"")).toLowerCase().includes(q);
+      });
+
+    if(items.length===0) return;
+
+    const catBox = document.createElement("div");
+    catBox.className="cat";
+
+    const head = document.createElement("div");
+    head.className="cat-head";
+    head.innerHTML = `
+      <div class="cat-title"><span class="dot"></span> ${escapeXml(cat)}</div>
+      <div style="color:var(--muted);font-weight:1100">${items.length} itens</div>
+    `;
+    head.onclick = ()=>{
+      const body = catBox.querySelector(".cat-body");
+      body.style.display = (body.style.display==="none") ? "block" : "none";
+    };
+
+    const body = document.createElement("div");
+    body.className="cat-body";
+
+    items.forEach(p=>{
+      const it = document.createElement("div");
+      it.className="item";
+
+      const priceTxt = p.variants
+        ? `A partir de R$ ${money(Math.min(...Object.values(p.variants)))}`
+        : `R$ ${money(p.price)}`;
+
+      it.innerHTML = `
+        <div class="left">
+          <div class="thumb"><img alt="${escapeXml(p.name)}" src="${p.img}"></div>
+          <div class="txt">
+            <div class="name">${escapeXml(p.name)}</div>
+            <div class="desc">${escapeXml(p.desc||"")}</div>
+            <div class="price">${priceTxt}</div>
+          </div>
+        </div>
+        <div class="right">
+          <button class="mini" onclick="decQuick('${p.id}')">-</button>
+          <div class="qty"><span id="q_${p.id}">${getCartQty(p.id)}</span></div>
+          <button class="mini plus" onclick="openAdd('${p.id}')">+</button>
+        </div>
+      `;
+      body.appendChild(it);
+    });
+
+    catBox.appendChild(head);
+    catBox.appendChild(body);
+    menu.appendChild(catBox);
+  });
+
+  if(menu.innerHTML.trim()===""){
+    menu.innerHTML = `<div class="hint">Nenhum item encontrado.</div>`;
+  }
+  renderCart();
+}
+
+function getCartQty(pid){ return cart.filter(i=>i.pid===pid).reduce((s,i)=>s+i.qty,0); }
+function decQuick(pid){
+  for(let i=cart.length-1;i>=0;i--){
+    if(cart[i].pid===pid){
+      if(cart[i].qty>1) cart[i].qty--;
+      else cart.splice(i,1);
+      break;
+    }
+  }
+  render();
+}
+function clearCart(){
+  if(!confirm("Limpar o carrinho?")) return;
+  cart = [];
+  render();
+}
+function cartSubtotal(){ return cart.reduce((s,i)=> s + (i.unitPrice * i.qty), 0); }
+
+// ✅ ATUALIZADO: taxa por faixa (tiers) + fallback antigo
+function currentFee(){
+  const km = num((document.getElementById("fKm")?.value||""));
+  if(!isFinite(km) || km<=0) return 0;
+
+  const tiers = (state.config.deliveryTiers || []).slice().sort((a,b)=>num(a.km)-num(b.km));
+
+  if(tiers.length){
+    const found = tiers.find(t => km <= num(t.km));
+    if(found) return Math.max(0, num(found.fee));
+
+    const last = tiers[tiers.length-1];
+    const extra = num(state.config.extraPerKmAfterMax || 0);
+    if(extra > 0){
+      const maxKm = num(last.km);
+      return Math.max(0, num(last.fee) + (km - maxKm) * extra);
+    }
+
+    // fallback antigo
+    const base = num(state.config.baseFee||0);
+    const per = num(state.config.perKm||0);
+    return Math.max(0, base + (km * per));
+  }
+
+  // antigo
+  const base = num(state.config.baseFee||0);
+  const per = num(state.config.perKm||0);
+  return Math.max(0, base + (km * per));
+}
+
+function renderCart(){
+  const list = document.getElementById("cartList");
+  const pill = document.getElementById("pillCart");
+  list.innerHTML = "";
+
+  if(cart.length===0){
+    list.innerHTML = `<div class="hint">Seu carrinho está vazio.</div>`;
+  } else {
+    cart.forEach((i,idx)=>{
+      const p = state.products.find(x=>x.id===i.pid);
+      const line = document.createElement("div");
+      line.className="item";
+      line.innerHTML = `
+        <div class="left">
+          <div class="thumb"><img src="${p?.img||''}" alt=""></div>
+          <div class="txt">
+            <div class="name">${escapeXml(i.title)}</div>
+            <div class="desc">${escapeXml(i.detail)}</div>
+            <div class="price">R$ ${money(i.unitPrice*i.qty)} <span style="color:var(--muted);font-weight:1000">(${i.qty}x)</span></div>
+          </div>
+        </div>
+        <div class="right">
+          <button class="mini" onclick="cartQty(${idx},-1)">-</button>
+          <div class="qty">${i.qty}</div>
+          <button class="mini plus" onclick="cartQty(${idx},+1)">+</button>
+          <button class="mini" title="Remover" onclick="cartRemove(${idx})">✕</button>
+        </div>
+      `;
+      list.appendChild(line);
+    });
+  }
+
+  const itemsCount = cart.reduce((s,i)=>s+i.qty,0);
+  pill.textContent = `🛒 ${itemsCount} itens`;
+
+  const sub = cartSubtotal();
+  const tipo = document.getElementById("fTipo")?.value || session.tipo || "delivery";
+  const fee = (tipo==="delivery") ? currentFee() : 0;
+  const total = sub + fee;
+
+  document.getElementById("sub").textContent = money(sub);
+  document.getElementById("fee").textContent = money(fee);
+  document.getElementById("tot").textContent = money(total);
+  document.getElementById("tot2").textContent = money(total);
+
+  state.products.forEach(p=>{
+    const el = document.getElementById("q_"+p.id);
+    if(el) el.textContent = getCartQty(p.id);
+  });
+}
+
+function cartQty(idx, delta){
+  const it = cart[idx];
+  if(!it) return;
+  it.qty = Math.max(1, it.qty + delta);
+  render();
+}
+function cartRemove(idx){ cart.splice(idx,1); render(); }
+
+/* =========================================================
+   MODAL ADD
+========================================================= */
+function openAdd(pid){
+  const p = state.products.find(x=>x.id===pid);
+  if(!p) return alert("Produto não encontrado.");
+
+  // se estiver em mesa e não tiver nome ainda, pede primeiro
+  if(session.tipo==="mesa" && !(session.nome||"").trim()){
+    openSession();
+    alert("Para pedido por Mesa, preencha seu nome antes (para a comanda).");
+    return;
+  }
+
+  addCtx = { pid, qty: 1, variantKey: null, extras: [], obs: "" };
+
+  document.getElementById("addTitle").textContent = `Adicionar: ${p.name}`;
+  document.getElementById("addQty").textContent = "1";
+  document.getElementById("addObs").value = "";
+
+  const sel = document.getElementById("addVariant");
+  sel.innerHTML = "";
+  if(p.variants){
+    Object.entries(p.variants).forEach(([k,v])=>{
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = `${k} — R$ ${money(v)}`;
+      sel.appendChild(opt);
+    });
+    addCtx.variantKey = sel.value;
+    sel.disabled = false;
+    sel.onchange = ()=>{ addCtx.variantKey = sel.value; updateAddPreview(); };
+  } else {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "Padrão";
+    sel.appendChild(opt);
+    sel.disabled = true;
+    sel.onchange = null;
+  }
+
+  const extrasBox = document.getElementById("addExtras");
+  extrasBox.innerHTML = "";
+  (p.extras||[]).forEach((ex,idx)=>{
+    const id = `ex_${idx}`;
+    const line = document.createElement("div");
+    line.style.display="flex";
+    line.style.alignItems="center";
+    line.style.justifyContent="space-between";
+    line.style.gap="10px";
+    line.style.padding="10px 12px";
+    line.style.marginTop="8px";
+    line.style.border="1px solid rgba(255,255,255,.10)";
+    line.style.borderRadius="14px";
+    line.style.background="rgba(255,255,255,.03)";
+    line.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px">
+        <input type="checkbox" id="${id}" style="width:18px;height:18px" />
+        <div style="font-weight:1100">${escapeXml(ex.name)}</div>
+      </div>
+      <div style="font-weight:1200;color:rgba(255,255,255,.9)">+ R$ ${money(ex.price)}</div>
+    `;
+    line.querySelector("input").onchange = (e)=>{
+      if(e.target.checked) addCtx.extras.push(ex);
+      else addCtx.extras = addCtx.extras.filter(x=>x.name!==ex.name);
+      updateAddPreview();
+    };
+    extrasBox.appendChild(line);
+  });
+
+  updateAddPreview();
+  showModal("mAdd");
+}
+function addQty(delta){
+  if(!addCtx) return;
+  addCtx.qty = Math.max(1, addCtx.qty + delta);
+  document.getElementById("addQty").textContent = String(addCtx.qty);
+  updateAddPreview();
+}
+function updateAddPreview(){
+  const p = state.products.find(x=>x.id===addCtx.pid);
+  if(!p) return;
+  const base = p.variants ? num(p.variants[addCtx.variantKey]) : num(p.price||0);
+  const extrasSum = (addCtx.extras||[]).reduce((s,x)=>s+num(x.price||0),0);
+  const unit = base + extrasSum;
+  const total = unit * addCtx.qty;
+  document.getElementById("addPreview").innerHTML = `Unitário: <b>R$ ${money(unit)}</b> · Total: <b>R$ ${money(total)}</b>`;
+}
+function confirmAdd(){
+  const p = state.products.find(x=>x.id===addCtx.pid);
+  if(!p) return;
+
+  addCtx.obs = (document.getElementById("addObs").value||"").trim();
+
+  const base = p.variants ? num(p.variants[addCtx.variantKey]) : num(p.price||0);
+  const extrasSum = (addCtx.extras||[]).reduce((s,x)=>s+num(x.price||0),0);
+  const unit = base + extrasSum;
+
+  const detailParts = [];
+  if(p.variants && addCtx.variantKey) detailParts.push(`Variação: ${addCtx.variantKey}`);
+  if(addCtx.extras?.length) detailParts.push(`Extras: ${addCtx.extras.map(x=>x.name).join(", ")}`);
+  if(addCtx.obs) detailParts.push(`Obs: ${addCtx.obs}`);
+
+  const item = { pid: p.id, title: p.name, detail: detailParts.join(" · "), qty: addCtx.qty, unitPrice: unit };
+
+  // ✅ 1) adiciona ao carrinho (normal)
+  cart.push(item);
+
+  // ✅ 2) se for mesa, adiciona AUTOMATICAMENTE na comanda (resolve seu problema do "zerado")
+  addItemToMesaComanda(item);
+
+  closeModal("mAdd");
+  render();
+}
+
+/* =========================================================
+   FINALIZAR
+========================================================= */
+function openFinalize(){
+  if(cart.length===0) return alert("Seu carrinho está vazio.");
+
+  // preenche com session
+  document.getElementById("fNome").value = session.nome || "";
+  document.getElementById("fTipo").value = session.tipo || "delivery";
+  document.getElementById("fMesa").value = session.mesa || (urlMesa?String(urlMesa):"");
+
+  renderFinalizeMode();
+  showModal("mFinal");
+}
+function renderFinalizeMode(){
+  const tipo = document.getElementById("fTipo").value;
+  document.getElementById("deliveryBox").style.display = (tipo==="delivery") ? "block" : "none";
+  document.getElementById("fMesa").disabled = (tipo!=="mesa");
+  if(tipo==="mesa" && urlMesa && !document.getElementById("fMesa").value) document.getElementById("fMesa").value = urlMesa;
+  renderCart();
+}
+function fillKmPrompt(){
+  const v = prompt("Digite a distância em KM (ex: 3.2):");
+  if(v==null) return;
+  document.getElementById("fKm").value = v;
+  updateFeeFromKm();
+}
+function updateFeeFromKm(){ renderCart(); }
+
+function haversineKm(lat1, lon1, lat2, lon2){
+  const R = 6371;
+  const toRad = d=>d*Math.PI/180;
+  const dLat = toRad(lat2-lat1);
+  const dLon = toRad(lon2-lon1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+function getGeo(){
+  const st = document.getElementById("geoStatus");
+  if(state.config.storeLat==null || state.config.storeLng==null){
+    st.innerHTML = `<span class="badge-err">Defina as coordenadas do trailer no Admin (Entrega).</span>`;
+    return;
+  }
+  if(!navigator.geolocation){
+    st.innerHTML = `<span class="badge-err">Seu navegador não suporta geolocalização.</span>`;
+    return;
+  }
+  st.innerHTML = `<span class="badge-warn">Pedindo permissão de localização...</span>`;
+  navigator.geolocation.getCurrentPosition(
+    (pos)=>{
+      const {latitude, longitude} = pos.coords;
+      const km = haversineKm(latitude, longitude, num(state.config.storeLat), num(state.config.storeLng));
+      document.getElementById("fKm").value = km.toFixed(2);
+      st.innerHTML = `<span class="badge-ok">Distância estimada: ${km.toFixed(2)} km</span>`;
+      updateFeeFromKm();
+    },
+    ()=>{ st.innerHTML = `<span class="badge-err">Permissão negada/erro no GPS. Digite o KM manual.</span>`; },
+    {enableHighAccuracy:true, timeout:12000}
+  );
+}
+
+function sendWhats(){
+  const cfg = state.config;
+  const nome = (document.getElementById("fNome").value||"").trim();
+  const tel = (document.getElementById("fTel").value||"").trim();
+  const tipo = document.getElementById("fTipo").value;
+  const mesa = (document.getElementById("fMesa").value||"").trim();
+  if(!nome) return alert("Preencha seu nome.");
+
+  let endereco = "";
+  let km = "";
+  if(tipo==="delivery"){
+    const rua = (document.getElementById("fRua").value||"").trim();
+    const nume = (document.getElementById("fNum").value||"").trim();
+    const bairro = (document.getElementById("fBairro").value||"").trim();
+    const cidade = (document.getElementById("fCidade").value||"").trim();
+    const ref = (document.getElementById("fRef").value||"").trim();
+    km = (document.getElementById("fKm").value||"").trim();
+
+    if(!rua || !nume || !bairro || !cidade) return alert("Preencha o endereço completo (rua, número, bairro e cidade).");
+    endereco = `${rua}, ${nume} - ${bairro} - ${cidade}`;
+    if(ref) endereco += ` (Ref: ${ref})`;
+  }
+  if(tipo==="mesa" && !mesa) return alert("Informe o número da mesa.");
+
+  const pag = document.getElementById("fPag").value;
+  const troco = (document.getElementById("fTroco").value||"").trim();
+  const obsG = (document.getElementById("fObs").value||"").trim();
+
+  const sub = cartSubtotal();
+  const fee = (tipo==="delivery") ? currentFee() : 0;
+  const total = sub + fee;
+
+  const linhas = [];
+  linhas.push(`🧾 *NOVO PEDIDO*`);
+  linhas.push(`👤 Nome: ${nome}`);
+  if(tel) linhas.push(`📞 Tel: ${tel}`);
+  if(tipo==="mesa") linhas.push(`🍽️ Mesa: ${mesa}`);
+  if(tipo==="retirar") linhas.push(`📍 Retirada no local`);
+  if(tipo==="delivery"){
+    linhas.push(`🚚 Delivery`);
+    linhas.push(`🏠 Endereço: ${endereco}`);
+    if(km) linhas.push(`📏 Distância: ${km} km`);
+  }
+
+  linhas.push(``);
+  linhas.push(`🛒 *Itens:*`);
+  cart.forEach(i=>{
+    linhas.push(`- ${i.qty}x ${i.title} — R$ ${money(i.unitPrice*i.qty)}`);
+    if(i.detail) linhas.push(`  • ${i.detail}`);
+  });
+
+  linhas.push(``);
+  linhas.push(`💰 Subtotal: R$ ${money(sub)}`);
+  if(tipo==="delivery") linhas.push(`🚚 Taxa: R$ ${money(fee)}`);
+  linhas.push(`✅ Total: *R$ ${money(total)}*`);
+
+  linhas.push(``);
+  linhas.push(`💳 Pagamento: ${pag}`);
+  if(pag==="Dinheiro" && troco) linhas.push(`💵 Troco para: ${troco}`);
+  if(obsG) linhas.push(`📝 Obs: ${obsG}`);
+
+  const text = linhas.join("\n");
+  const url = `https://wa.me/${cfg.whats}?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank");
+
+  // ✅ sincroniza session com o que o cliente escolheu no finalizar (sem quebrar nada)
+  session.nome = nome;
+  session.tipo = tipo;
+  session.mesa = (tipo==="mesa") ? mesa : "";
+  saveSessionLocal(session);
+  updateSessionUI();
+}
+
+/* =========================================================
+   ✅ CLIENTE: MINHA COMANDA + FECHAR MESA
+========================================================= */
+function openMyComanda(){
+  if(session.tipo !== "mesa"){
+    alert("Você precisa estar em modo Mesa para ver a comanda.");
+    return;
+  }
+  if(!session.nome){
+    openSession();
+    alert("Para ver a comanda, preencha seu nome.");
+    return;
+  }
+  if(!session.mesa) session.mesa = urlMesa ? String(urlMesa) : "1";
+  renderMyComanda();
+  showModal("mMyComanda");
+}
+function renderMyComanda(){
+  const header = document.getElementById("myComandaHeader");
+  const list = document.getElementById("myComandaList");
+  const totalEl = document.getElementById("myComandaTotal");
+
+  const mesaNum = String(session.mesa || (urlMesa ? String(urlMesa) : "1"));
+  const nome = String(session.nome || "Cliente");
+
+  header.textContent = `Mesa ${mesaNum} • ${nome}`;
+
+  const mesaObj = state.mesas?.[mesaNum];
+  const personObj = mesaObj?.people?.[nome];
+
+  if(!mesaObj || !mesaObj.open){
+    list.innerHTML = `<div class="hint">Esta mesa não está aberta (ou não existe neste aparelho).</div>`;
+    totalEl.textContent = "0,00";
+    return;
+  }
+
+  if(!personObj || !(personObj.items||[]).length){
+    list.innerHTML = `<div class="hint">Ainda não há itens na sua comanda.</div>`;
+    totalEl.textContent = "0,00";
+    return;
+  }
+
+  let html = "";
+  personObj.items.forEach((i)=>{
+    const lineTot = num(i.unitPrice) * num(i.qty);
+    html += `
+      <div class="item" style="margin-top:10px">
+        <div class="left">
+          <div class="txt">
+            <div class="name">${escapeXml(i.qty)}x ${escapeXml(i.title)}</div>
+            <div class="desc">${escapeXml(i.detail||"")}</div>
+            <div class="price">R$ ${money(lineTot)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  list.innerHTML = html;
+  totalEl.textContent = money(personObj.total || 0);
+}
+function closeMesaClient(){
+  if(session.tipo !== "mesa"){
+    alert("Você não está em uma mesa.");
+    return;
+  }
+  const mesaNum = String(session.mesa || (urlMesa ? String(urlMesa) : "1"));
+  const nome = String(session.nome || "Cliente");
+
+  if(!confirm(`Fechar a Mesa ${mesaNum} agora?`)) return;
+
+  if(state.mesas?.[mesaNum]){
+    state.mesas[mesaNum].open = false;
+    state.mesas[mesaNum].updatedAt = Date.now();
+    state.mesas[mesaNum].closedBy = nome;
+    state.mesas[mesaNum].closedAt = Date.now();
+    saveState();
+  }
+
+  // volta para delivery (cliente sai da mesa)
+  session.tipo = "delivery";
+  session.mesa = "";
+  saveSessionLocal(session);
+  updateSessionUI();
+
+  closeModal("mMyComanda");
+
+  if(adminLogged && adminTab==="pedidosMesa") renderPedidosMesa(true);
+
+  alert(`Mesa ${mesaNum} fechada (neste aparelho).`);
+}
+
+/* =========================================================
+   ADMIN (ERP + MESAS)
+========================================================= */
+let adminLogged = false;
+let adminTab = "produtos";
+
+function openAdmin(){ showModal("mAdmin"); }
+function adminLogin(){
+  const pass = document.getElementById("aPass").value;
+  if(pass !== getAdminPass()) return alert("Senha incorreta.");
+
+  adminLogged = true;
+  document.getElementById("adminLoginBox").style.display = "none";
+  document.getElementById("adminPanelBox").style.display = "block";
+
+  // preencher config entrega
+  document.getElementById("cWhats").value = state.config.whats || "";
+  document.getElementById("cBase").value = String(state.config.baseFee ?? "");
+  document.getElementById("cPerKm").value = String(state.config.perKm ?? "");
+  document.getElementById("cLat").value = state.config.storeLat ?? "";
+  document.getElementById("cLng").value = state.config.storeLng ?? "";
+
+  // preencher tiers e adicional
+  const tiers = (state.config.deliveryTiers || [])
+    .slice()
+    .sort((a,b)=>num(a.km)-num(b.km))
+    .map(t => `${t.km}=${t.fee}`)
+    .join("\n");
+  const tiersEl = document.getElementById("cTiers");
+  if(tiersEl) tiersEl.value = tiers;
+
+  const extraEl = document.getElementById("cExtraAfter");
+  if(extraEl) extraEl.value = String(state.config.extraPerKmAfterMax ?? 0);
+
+  hydrateSelectInsumos();
+  setAdminTab(adminTab);
+  refreshAllAdminViews();
+}
+
+function changeAdminPass(){
+  const cur = (document.getElementById("curPass")?.value || "").trim();
+  const n1 = (document.getElementById("newPass")?.value || "").trim();
+  const n2 = (document.getElementById("newPass2")?.value || "").trim();
+
+  if(cur !== getAdminPass()) return alert("Senha atual incorreta.");
+  if(n1.length < 4) return alert("A nova senha precisa ter pelo menos 4 caracteres.");
+  if(n1 !== n2) return alert("A confirmação não confere.");
+
+  state.config.adminPass = n1;
+  saveState();
+
+  document.getElementById("curPass").value = "";
+  document.getElementById("newPass").value = "";
+  document.getElementById("newPass2").value = "";
+
+  alert("Senha alterada com sucesso!");
+}
+
+function setAdminTab(tab){
+  adminTab = tab;
+  const tabs = ["produtos","categorias","insumos","compras","gastos","relatorios","pedidosMesa","entrega","backup"];
+  tabs.forEach(t=>{
+    const el = document.getElementById("adminTab_"+t);
+    if(el) el.style.display = (t===tab) ? "block" : "none";
+    const btn = document.getElementById("tab"+t.charAt(0).toUpperCase()+t.slice(1));
+    if(btn) btn.classList.toggle("active", t===tab);
+  });
+
+  if(tab==="produtos") renderAdminProducts();
+  if(tab==="categorias") renderCategories();
+  if(tab==="insumos") renderInsumos();
+  if(tab==="compras"){ hydrateSelectInsumos(); renderCompras(); }
+  if(tab==="gastos") renderGastos();
+  if(tab==="relatorios") renderRelatorios();
+  if(tab==="pedidosMesa") renderPedidosMesa(true);
+}
+
+function refreshAllAdminViews(){
+  renderAdminProducts();
+  renderCategories();
+  renderInsumos();
+  hydrateSelectInsumos();
+  renderCompras();
+  renderGastos();
+  renderRelatorios();
+  renderPedidosMesa(false);
+}
+
+/* ✅ Admin: pedidos mesa em "tempo real" (pelo storage event) */
+window.addEventListener("storage", (ev)=>{
+  if(ev.key === STORAGE_KEY){
+    const fresh = loadState();
+    if(fresh){ state = fresh; }
+    if(adminLogged && adminTab==="pedidosMesa"){
+      renderPedidosMesa(false);
+    }
+    // se cliente estiver com modal aberto, reflete
+    const myOpen = document.getElementById("mMyComanda")?.classList?.contains("show");
+    if(myOpen) renderMyComanda();
+  }
+});
+
+/* =========================================================
+   ADMIN: PEDIDOS MESA
+========================================================= */
+function renderPedidosMesa(showHint){
+  const box = document.getElementById("pedidosMesaBox");
+  if(!box) return;
+  state.mesas = state.mesas || {};
+
+  const mesas = Object.entries(state.mesas)
+    .map(([k,v])=>({mesa:k, ...v}))
+    .sort((a,b)=> Number(a.mesa)-Number(b.mesa));
+
+  if(!mesas.length){
+    box.innerHTML = `<div class="hint">Nenhuma mesa com comanda ainda.</div>`;
+    return;
+  }
+
+  let html = "";
+
+  mesas.forEach(m=>{
+    const status = m.open ? `<span class="badge-ok">ABERTA</span>` : `<span class="badge-err">FECHADA</span>`;
+    const total = num(m.totalMesa||0);
+    html += `
+      <div class="panel" style="margin-top:12px">
+        <h2>
+          Mesa ${escapeXml(m.mesa)} • ${status}
+          <span class="pill">Total: <b style="margin-left:6px">R$ ${money(total)}</b></span>
+        </h2>
+        <div class="content">
+          <div class="admin-actions">
+            <button class="btn small dim" onclick="adminSendMesaWhats('${escapeXml(m.mesa)}')">Enviar no WhatsApp</button>
+            ${m.open ? `<button class="btn small danger" onclick="adminCloseMesa('${escapeXml(m.mesa)}')">Fechar Mesa</button>` : `<button class="btn small dim" onclick="adminReopenMesa('${escapeXml(m.mesa)}')">Reabrir</button>`}
+          </div>
+          <div class="divider"></div>
+    `;
+
+    const people = Object.entries(m.people||{});
+    if(!people.length){
+      html += `<div class="hint">Sem pessoas nesta mesa.</div>`;
+    } else {
+      people.forEach(([nome,person])=>{
+        const pTot = num(person.total||0);
+        html += `
+          <div class="pill">👤 ${escapeXml(nome)} • <b style="margin-left:6px">R$ ${money(pTot)}</b></div>
+        `;
+        (person.items||[]).forEach(it=>{
+          const lt = num(it.unitPrice)*num(it.qty);
+          html += `
+            <div class="item">
+              <div class="left">
+                <div class="txt">
+                  <div class="name">${escapeXml(it.qty)}x ${escapeXml(it.title)}</div>
+                  <div class="desc">${escapeXml(it.detail||"")}</div>
+                  <div class="price">R$ ${money(lt)}</div>
+                </div>
+              </div>
+              <div class="right">
+                <button class="mini" title="Remover item" onclick="adminRemoveMesaItem('${escapeXml(m.mesa)}','${escapeXml(nome)}','${escapeXml(it.id)}')">✕</button>
+              </div>
+            </div>
+          `;
+        });
+        html += `<div class="divider"></div>`;
+      });
+    }
+
+    html += `
+        </div>
+      </div>
+    `;
+  });
+
+  box.innerHTML = html;
+}
+function adminRemoveMesaItem(mesaNum, nome, itemId){
+  const m = state.mesas?.[String(mesaNum)];
+  if(!m) return;
+  const p = m.people?.[String(nome)];
+  if(!p) return;
+  p.items = (p.items||[]).filter(x=>String(x.id)!==String(itemId));
+  recomputeMesaTotals(m);
+  saveState();
+  renderPedidosMesa(false);
+}
+function adminCloseMesa(mesaNum){
+  const m = state.mesas?.[String(mesaNum)];
+  if(!m) return;
+  if(!confirm(`Fechar a Mesa ${mesaNum}?`)) return;
+  m.open = false;
+  m.closedAt = Date.now();
+  m.updatedAt = Date.now();
+  saveState();
+  renderPedidosMesa(false);
+}
+function adminReopenMesa(mesaNum){
+  const m = state.mesas?.[String(mesaNum)];
+  if(!m) return;
+  m.open = true;
+  m.updatedAt = Date.now();
+  saveState();
+  renderPedidosMesa(false);
+}
+function adminSendMesaWhats(mesaNum){
+  const m = state.mesas?.[String(mesaNum)];
+  if(!m) return;
+  const linhas = [];
+  linhas.push(`📌 *COMANDA - MESA ${mesaNum}*`);
+  linhas.push(m.open ? `✅ Status: ABERTA` : `⛔ Status: FECHADA`);
+  linhas.push("");
+
+  Object.entries(m.people||{}).forEach(([nome,p])=>{
+    linhas.push(`👤 *${nome}* (R$ ${money(p.total||0)})`);
+    (p.items||[]).forEach(it=>{
+      linhas.push(`- ${it.qty}x ${it.title} — R$ ${money(num(it.unitPrice)*num(it.qty))}`);
+      if(it.detail) linhas.push(`  • ${it.detail}`);
+    });
+    linhas.push("");
+  });
+
+  linhas.push(`🧮 Total mesa: *R$ ${money(m.totalMesa||0)}*`);
+
+  const text = linhas.join("\n");
+  const url = `https://wa.me/${state.config.whats}?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank");
+}
+function resetMesas(){
+  if(!confirm("Resetar comandas de mesas? (apaga tudo das mesas)")) return;
+  state.mesas = {};
+  saveState();
+  renderPedidosMesa(false);
+}
+
+/* =========================================================
+   CATEGORIAS
+========================================================= */
+function addCategory(){
+  const name = (document.getElementById("catName").value||"").trim();
+  if(!name) return alert("Digite o nome da categoria.");
+  if(state.categories.includes(name)) return alert("Essa categoria já existe.");
+  state.categories.push(name);
+  saveState();
+  document.getElementById("catName").value = "";
+  renderCategories();
+  render();
+}
+function renderCategories(){
+  const box = document.getElementById("catList");
+  if(!box) return;
+  box.innerHTML = "";
+
+  const cats = state.categories || [];
+  if(cats.length===0){
+    box.innerHTML = `<div class="hint">Nenhuma categoria cadastrada.</div>`;
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Categoria</th>
+        <th>Produtos</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+  `;
+  const tb = document.createElement("tbody");
+
+  cats.forEach(cat=>{
+    const count = state.products.filter(p=>p.cat===cat).length;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><b>${escapeXml(cat)}</b></td>
+      <td>${count}</td>
+      <td>
+        <button class="btn small dim" onclick="renameCategory('${escapeXml(cat)}')">Renomear</button>
+        <button class="btn small danger" onclick="deleteCategory('${escapeXml(cat)}')">Excluir</button>
+      </td>
+    `;
+    tb.appendChild(tr);
+  });
+
+  table.appendChild(tb);
+  box.appendChild(table);
+}
+function renameCategory(cat){
+  const newName = prompt("Novo nome da categoria:", cat);
+  if(newName==null) return;
+  const name = newName.trim();
+  if(!name) return;
+  if(state.categories.includes(name)) return alert("Já existe uma categoria com esse nome.");
+
+  state.categories = state.categories.map(c=> c===cat ? name : c);
+  state.products.forEach(p=>{ if(p.cat===cat) p.cat=name; });
+
+  saveState();
+  renderCategories();
+  renderAdminProducts();
+  render();
+}
+function deleteCategory(cat){
+  const count = state.products.filter(p=>p.cat===cat).length;
+  if(!confirm(`Excluir categoria "${cat}"? (${count} produtos ficam sem categoria)`)) return;
+
+  state.categories = state.categories.filter(c=>c!==cat);
+  state.products.forEach(p=>{ if(p.cat===cat) p.cat="Sem Categoria"; });
+
+  if(!state.categories.includes("Sem Categoria")) state.categories.push("Sem Categoria");
+
+  saveState();
+  renderCategories();
+  renderAdminProducts();
+  render();
+}
+
+/* =========================================================
+   INSUMOS
+========================================================= */
+function addInsumo(){
+  const nome = (document.getElementById("inNome").value||"").trim();
+  const un = document.getElementById("inUn").value;
+  const est = num(document.getElementById("inEst").value);
+  const cost = num(document.getElementById("inCost").value);
+
+  if(!nome) return alert("Digite o nome do insumo.");
+  if(state.insumos.some(i=>i.nome.toLowerCase()===nome.toLowerCase())){
+    return alert("Já existe um insumo com esse nome.");
+  }
+
+  const estoqueBase = toBaseQty(est, un);
+  const ins = { id:rid(), nome, un, estoqueBase: Math.max(0, estoqueBase), custoTotal: Math.max(0, cost) };
+
+  state.insumos.push(ins);
+  saveState();
+
+  document.getElementById("inNome").value="";
+  document.getElementById("inEst").value="";
+  document.getElementById("inCost").value="";
+
+  hydrateSelectInsumos();
+  renderInsumos();
+  renderRelatorios();
+}
+function insumoCustoPorBase(i){
+  if(!i || !i.estoqueBase || i.estoqueBase<=0) return 0;
+  return num(i.custoTotal)/num(i.estoqueBase);
+}
+function renderInsumos(){
+  const box = document.getElementById("insumosList");
+  if(!box) return;
+  box.innerHTML = "";
+
+  if(!state.insumos.length){
+    box.innerHTML = `<div class="hint">Sem insumos ainda. Cadastre acima.</div>`;
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Insumo</th>
+        <th>Unidade</th>
+        <th>Estoque</th>
+        <th>Custo Médio</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+  `;
+  const tb = document.createElement("tbody");
+
+  state.insumos.forEach(i=>{
+    const bu = baseUnit(i.un);
+    const estInUn = fromBaseQty(i.estoqueBase, i.un);
+    const custoBase = insumoCustoPorBase(i);
+    const custoUn = (i.un==="kg") ? custoBase*1000 : (i.un==="l") ? custoBase*1000 : custoBase;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><b>${escapeXml(i.nome)}</b></td>
+      <td>${escapeXml(i.un)} <span style="color:var(--muted)">(base: ${bu})</span></td>
+      <td>${estInUn.toFixed(3).replace(".",",")} ${escapeXml(i.un)}</td>
+      <td>R$ ${money(custoUn)} / ${escapeXml(i.un)}</td>
+      <td>
+        <button class="btn small dim" onclick="editInsumo('${i.id}')">Editar</button>
+        <button class="btn small danger" onclick="delInsumo('${i.id}')">Excluir</button>
+      </td>
+    `;
+    tb.appendChild(tr);
+  });
+
+  table.appendChild(tb);
+  box.appendChild(table);
+}
+function editInsumo(id){
+  const i = state.insumos.find(x=>x.id===id);
+  if(!i) return;
+
+  const nome = prompt("Nome do insumo:", i.nome);
+  if(nome==null) return;
+  const un = prompt("Unidade (kg/g/l/ml/un):", i.un);
+  if(un==null) return;
+
+  const u = un.trim();
+  if(!["kg","g","l","ml","un"].includes(u)) return alert("Unidade inválida.");
+
+  const oldType = unitType(i.un);
+  const newType = unitType(u);
+  if(oldType!==newType) return alert("Para manter cálculo exato, não dá pra trocar o tipo (massa/volume/un). Crie outro insumo.");
+
+  i.nome = nome.trim() || i.nome;
+  i.un = u;
+  saveState();
+  hydrateSelectInsumos();
+  renderInsumos();
+  renderRelatorios();
+}
+function delInsumo(id){
+  const used = Object.values(state.fichas||{}).some(arr => (arr||[]).some(x=>x.insumoId===id));
+  if(used) return alert("Esse insumo está em alguma ficha técnica. Remova da ficha antes.");
+  if(!confirm("Excluir este insumo?")) return;
+  state.insumos = state.insumos.filter(x=>x.id!==id);
+  saveState();
+  hydrateSelectInsumos();
+  renderInsumos();
+  renderRelatorios();
+}
+
+/* =========================================================
+   COMPRAS
+========================================================= */
+function hydrateSelectInsumos(){
+  const sel = document.getElementById("compInsumo");
+  if(!sel) return;
+  sel.innerHTML = "";
+  if(!state.insumos.length){
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "Cadastre insumos primeiro";
+    sel.appendChild(opt);
+    return;
+  }
+  state.insumos.forEach(i=>{
+    const opt = document.createElement("option");
+    opt.value = i.id;
+    opt.textContent = `${i.nome} (${i.un})`;
+    sel.appendChild(opt);
+  });
+}
+function addCompra(){
+  const insumoId = document.getElementById("compInsumo").value;
+  if(!insumoId) return alert("Selecione um insumo.");
+  const qtd = num(document.getElementById("compQtd").value);
+  const unInput = document.getElementById("compUn").value;
+  const total = num(document.getElementById("compTotal").value);
+  if(qtd<=0 || total<=0) return alert("Preencha quantidade e valor total.");
+
+  const ins = state.insumos.find(x=>x.id===insumoId);
+  if(!ins) return alert("Insumo inválido.");
+
+  if(unitType(ins.un) !== unitType(unInput)) return alert("Unidade incompatível com o insumo (massa/volume/un).");
+
+  const qtdBase = toBaseQty(qtd, unInput);
+
+  ins.estoqueBase = num(ins.estoqueBase) + qtdBase;
+  ins.custoTotal = num(ins.custoTotal) + total;
+
+  state.compras.unshift({ id:rid(), insumoId, qtdBase, unInput, total, ts: Date.now() });
+
+  saveState();
+  document.getElementById("compQtd").value="";
+  document.getElementById("compTotal").value="";
+
+  renderInsumos();
+  renderCompras();
+  renderRelatorios();
+}
+function renderCompras(){
+  const box = document.getElementById("comprasList");
+  if(!box) return;
+  box.innerHTML = "";
+
+  if(!state.compras.length){
+    box.innerHTML = `<div class="hint">Sem compras registradas ainda.</div>`;
+    return;
+  }
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Insumo</th>
+        <th>Quantidade</th>
+        <th>Total</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+  `;
+  const tb = document.createElement("tbody");
+
+  state.compras.slice(0,60).forEach(c=>{
+    const ins = state.insumos.find(i=>i.id===c.insumoId);
+    const dt = new Date(c.ts||Date.now());
+    const name = ins ? ins.nome : "Insumo removido";
+    const displayQty = ins ? fromBaseQty(c.qtdBase, ins.un) : c.qtdBase;
+    const displayUn = ins ? ins.un : baseUnit(c.unInput||"un");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${dt.toLocaleDateString("pt-BR")}</td>
+      <td><b>${escapeXml(name)}</b></td>
+      <td>${Number(displayQty).toFixed(3).replace(".",",")} ${escapeXml(displayUn)}</td>
+      <td>R$ ${money(c.total)}</td>
+      <td><button class="btn small danger" onclick="delCompra('${c.id}')">Excluir</button></td>
+    `;
+    tb.appendChild(tr);
+  });
+
+  table.appendChild(tb);
+  box.appendChild(table);
+}
+function delCompra(id){
+  if(!confirm("Excluir este registro? (Isso NÃO desfaz estoque/custo automaticamente)")) return;
+  state.compras = state.compras.filter(c=>c.id!==id);
+  saveState();
+  renderCompras();
+}
+
+/* =========================================================
+   GASTOS
+========================================================= */
+function addGasto(){
+  const desc = (document.getElementById("gDesc").value||"").trim();
+  const cat = document.getElementById("gCat").value;
+  const valor = num(document.getElementById("gVal").value);
+  if(!desc || valor<=0) return alert("Preencha descrição e valor.");
+
+  state.gastos.unshift({ id:rid(), desc, cat, valor, ts: Date.now() });
+  saveState();
+
+  document.getElementById("gDesc").value="";
+  document.getElementById("gVal").value="";
+
+  renderGastos();
+  renderRelatorios();
+}
+function renderGastos(){
+  const box = document.getElementById("gastosList");
+  if(!box) return;
+  box.innerHTML = "";
+
+  if(!state.gastos.length){
+    box.innerHTML = `<div class="hint">Sem gastos cadastrados.</div>`;
+    return;
+  }
+
+  const total = state.gastos.reduce((s,g)=>s+num(g.valor),0);
+  box.innerHTML = `<div class="pill">Total: <b style="margin-left:6px">R$ ${money(total)}</b></div>`;
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Descrição</th>
+        <th>Categoria</th>
+        <th>Valor</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+  `;
+  const tb = document.createElement("tbody");
+
+  state.gastos.slice(0,80).forEach(g=>{
+    const dt = new Date(g.ts||Date.now());
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${dt.toLocaleDateString("pt-BR")}</td>
+      <td><b>${escapeXml(g.desc)}</b></td>
+      <td>${escapeXml(g.cat)}</td>
+      <td>R$ ${money(g.valor)}</td>
+      <td><button class="btn small danger" onclick="delGasto('${g.id}')">Excluir</button></td>
+    `;
+    tb.appendChild(tr);
+  });
+
+  table.appendChild(tb);
+  box.appendChild(table);
+}
+function delGasto(id){
+  if(!confirm("Excluir este gasto?")) return;
+  state.gastos = state.gastos.filter(g=>g.id!==id);
+  saveState();
+  renderGastos();
+  renderRelatorios();
+}
+
+/* =========================================================
+   FICHA TÉCNICA / CUSTO POR PRODUTO
+========================================================= */
+function fichaFor(pid){
+  state.fichas = state.fichas || {};
+  state.fichas[pid] = state.fichas[pid] || [];
+  return state.fichas[pid];
+}
+function custoProduto(pid){
+  const arr = fichaFor(pid);
+  let total = 0;
+  arr.forEach(l=>{
+    const ins = state.insumos.find(i=>i.id===l.insumoId);
+    if(!ins) return;
+    const cBase = insumoCustoPorBase(ins);
+    total += cBase * num(l.qtdBase);
+  });
+  return total;
+}
+function estoqueTotalCusto(){
+  return state.insumos.reduce((s,i)=> s + num(i.custoTotal||0), 0);
+}
+
+/* =========================================================
+   ADMIN: PRODUTOS + FICHA TÉCNICA
+========================================================= */
+function renderAdminProducts(){
+  const box = document.getElementById("aList");
+  if(!box) return;
+  box.innerHTML = "";
+
+  state.categories = state.categories || [...new Set(state.products.map(p=>p.cat))];
+
+  const cats = state.categories.slice();
+  cats.forEach(cat=>{
+    const title = document.createElement("div");
+    title.className="pill";
+    title.style.marginTop="10px";
+    title.innerHTML = `📌 ${escapeXml(cat)}`;
+    box.appendChild(title);
+
+    state.products.filter(p=>p.cat===cat).forEach(p=>{
+      const div = document.createElement("div");
+      div.className="admin-item";
+
+      const priceVal = p.variants ? "" : String(p.price ?? "");
+      const varInfo = p.variants ? Object.entries(p.variants).map(([k,v])=>`${k}:${v}`).join(", ") : "";
+      const cProd = custoProduto(p.id);
+      const precoBase = p.variants ? Math.min(...Object.values(p.variants)) : num(p.price);
+      const lucroBruto = Math.max(0, precoBase - cProd);
+
+      div.innerHTML = `
+        <div>
+          <div class="title">${escapeXml(p.name)}</div>
+          <div class="sub">${escapeXml(p.desc||"")}</div>
+          <div class="sub">Categoria: <b>${escapeXml(p.cat)}</b></div>
+          ${p.variants ? `<div class="sub">Variações: ${escapeXml(varInfo)}</div>` : ""}
+          <div class="sub">Custo insumos (un): <b>R$ ${money(cProd)}</b> · Lucro bruto aprox: <b>R$ ${money(lucroBruto)}</b></div>
+
+          <div class="admin-actions">
+            <button class="btn small dim" onclick="openFicha('${p.id}')">Ficha Técnica</button>
+            <button class="btn small dim" onclick="editExtras('${p.id}')">Acréscimos</button>
+            <button class="btn small danger" onclick="delProduct('${p.id}')">Excluir</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Categoria</label>
+          <select onchange="setProdCat('${p.id}', this.value)">${state.categories.map(c=>`<option ${c===p.cat?'selected':''}>${escapeXml(c)}</option>`).join("")}</select>
+
+          <label style="margin-top:10px">Preço (se não tem variação)</label>
+          <input value="${escapeXml(priceVal)}" inputmode="decimal" oninput="setPrice('${p.id}', this.value)" ${p.variants?'disabled':''}/>
+          <label style="margin-top:10px">Estoque (opcional)</label>
+          <input value="${escapeXml(p.stock ?? '')}" inputmode="numeric" oninput="setStock('${p.id}', this.value)"/>
+        </div>
+
+        <div>
+          <label>Imagem (URL)</label>
+          <input value="${escapeXml(p.img||'')}" oninput="setImg('${p.id}', this.value)"/>
+          <div class="hint">Cole URL de foto. Se manter vazio, use o padrão.</div>
+        </div>
+      `;
+      box.appendChild(div);
+    });
+  });
+}
+
+function setProdCat(id, cat){
+  const p = state.products.find(x=>x.id===id);
+  if(!p) return;
+  p.cat = cat;
+  if(!state.categories.includes(cat)) state.categories.push(cat);
+  saveState();
+  render();
+  renderAdminProducts();
+}
+function setPrice(id,val){
+  const p = state.products.find(x=>x.id===id);
+  if(!p || p.variants) return;
+  p.price = num(val);
+  saveState(); render(); renderRelatorios();
+}
+function setStock(id,val){
+  const p = state.products.find(x=>x.id===id);
+  if(!p) return;
+  p.stock = val;
+  saveState();
+}
+function setImg(id,val){
+  const p = state.products.find(x=>x.id===id);
+  if(!p) return;
+  const v = (val||"").trim();
+  if(v) p.img = v;
+  saveState(); render();
+}
+function addNewProduct(){
+  const name = prompt("Nome do produto:");
+  if(!name) return;
+  const cat = prompt("Categoria (ex: Lanches, Bebidas...):", "Lanches") || "Lanches";
+  const price = num(prompt("Preço (use ponto ou vírgula):", "10"));
+  const desc = prompt("Descrição (opcional):", "") || "";
+  const emoji = prompt("Emoji (opcional, ex: 🍔):", "🍔") || "🍔";
+
+  if(!state.categories.includes(cat)) state.categories.push(cat);
+
+  state.products.push({ id:rid(), cat, name, desc, price, variants:null, img:svgDataUri(emoji,name), stock:"", extras:defaultExtrasFor(cat) });
+  saveState(); renderAdminProducts(); render(); renderCategories(); renderRelatorios();
+}
+function delProduct(id){
+  if(!confirm("Excluir este produto?")) return;
+  state.products = state.products.filter(p=>p.id!==id);
+  delete state.fichas[id];
+  saveState(); renderAdminProducts(); render(); renderRelatorios();
+}
+function editExtras(pid){
+  const p = state.products.find(x=>x.id===pid);
+  if(!p) return;
+  const current = (p.extras||[]).map(e=>`${e.name}:${e.price}`).join(", ");
+  const raw = prompt("Acréscimos (Nome:Preço, Nome:Preço)\nEx: Queijo:3, Bacon:5, Catupiry:4", current || "Queijo:3, Bacon:5");
+  if(raw==null) return;
+  const arr = raw.split(",").map(s=>s.trim()).filter(Boolean).map(pair=>{
+    const [n,pr] = pair.split(":").map(x=>x.trim());
+    return {name:n, price:num(pr||0)};
+  }).filter(x=>x.name);
+  p.extras = arr;
+  saveState(); render(); renderAdminProducts();
+}
+
+/* =========================================================
+   FICHA TÉCNICA UI
+========================================================= */
+function openFicha(pid){
+  const p = state.products.find(x=>x.id===pid);
+  if(!p) return;
+
+  if(!state.insumos.length){
+    alert("Cadastre insumos primeiro (Admin > Insumos).");
+    return;
+  }
+
+  const ficha = fichaFor(pid);
+  const lines = ficha.map(l=>{
+    const ins = state.insumos.find(i=>i.id===l.insumoId);
+    if(!ins) return "";
+    const qtdInUn = fromBaseQty(l.qtdBase, ins.un);
+    return `${ins.nome}; ${qtdInUn}; ${ins.un}`;
+  }).filter(Boolean).join("\n");
+
+  const raw = prompt(
+`Ficha Técnica do produto: ${p.name}
+Formato por linha: Insumo; quantidade; unidade
+Ex:
+Queijo mussarela; 60; g
+Bacon; 30; g
+
+Linhas atuais (edite):`,
+lines
+  );
+
+  if(raw==null) return;
+
+  const newArr = [];
+  raw.split("\n").map(s=>s.trim()).filter(Boolean).forEach(line=>{
+    const parts = line.split(";").map(x=>x.trim());
+    if(parts.length<2) return;
+    const nomeIns = parts[0];
+    const qtd = num(parts[1]);
+    const unInput = (parts[2]||"").trim() || null;
+
+    const ins = state.insumos.find(i=>i.nome.toLowerCase()===nomeIns.toLowerCase());
+    if(!ins) return;
+
+    const u = unInput || ins.un;
+    if(unitType(ins.un)!==unitType(u)) return;
+
+    const qtdBase = toBaseQty(qtd, u);
+    if(qtdBase>0) newArr.push({ insumoId: ins.id, qtdBase, unInput: u });
+  });
+
+  state.fichas[pid] = newArr;
+  saveState();
+  renderAdminProducts();
+  renderRelatorios();
+  alert("Ficha técnica salva!");
+}
+
+/* =========================================================
+   RELATÓRIOS
+========================================================= */
+function renderRelatorios(){
+  const k1 = document.getElementById("kpiEstoque");
+  const k2 = document.getElementById("kpiGastos");
+  const k3 = document.getElementById("kpiFichas");
+  const box = document.getElementById("relatorioProdutos");
+  if(!box) return;
+
+  const totalEst = estoqueTotalCusto();
+  const totalGast = state.gastos.reduce((s,g)=>s+num(g.valor),0);
+  const fichasCount = Object.values(state.fichas||{}).filter(arr=> (arr||[]).length>0).length;
+
+  if(k1) k1.textContent = "R$ " + money(totalEst);
+  if(k2) k2.textContent = "R$ " + money(totalGast);
+  if(k3) k3.textContent = String(fichasCount);
+
+  const rows = state.products.map(p=>{
+    const custo = custoProduto(p.id);
+    const preco = p.variants ? Math.min(...Object.values(p.variants)) : num(p.price);
+    const lucro = preco - custo;
+    const margem = preco>0 ? (lucro/preco)*100 : 0;
+    return {p, preco, custo, lucro, margem};
+  }).sort((a,b)=>b.lucro - a.lucro);
+
+  let html = `<table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Preço base</th>
+        <th>Custo insumos</th>
+        <th>Lucro bruto</th>
+        <th>Margem</th>
+        <th>Ficha</th>
+      </tr>
+    </thead><tbody>`;
+
+  rows.forEach(r=>{
+    const hasFicha = (fichaFor(r.p.id).length>0);
+    const badge = hasFicha ? `<span class="badge-ok">OK</span>` : `<span class="badge-warn">Falta</span>`;
+    const lucroClass = r.lucro>=0 ? "badge-ok" : "badge-err";
+    html += `<tr>
+      <td><b>${escapeXml(r.p.name)}</b></td>
+      <td>R$ ${money(r.preco)}</td>
+      <td>R$ ${money(r.custo)}</td>
+      <td><span class="${lucroClass}">R$ ${money(r.lucro)}</span></td>
+      <td>${r.preco>0 ? r.margem.toFixed(1).replace(".",",")+"%" : "-"}</td>
+      <td>${badge}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table>
+  <div class="hint">Dica: para ter lucro <b>líquido real</b> por período, você pode usar o total de comandas por mesa (Admin &gt; Pedidos Mesa) e comparar com seus gastos.</div>`;
+
+  box.innerHTML = html;
+}
+
+/* =========================================================
+   ENTREGA / BACKUP
+========================================================= */
+function saveConfig(){
+  state.config.whats = (document.getElementById("cWhats").value||"").trim() || state.config.whats;
+  state.config.baseFee = num(document.getElementById("cBase").value||"0");
+  state.config.perKm  = num(document.getElementById("cPerKm").value||"0");
+  const lat = (document.getElementById("cLat").value||"").trim();
+  const lng = (document.getElementById("cLng").value||"").trim();
+  state.config.storeLat = lat ? num(lat) : null;
+  state.config.storeLng = lng ? num(lng) : null;
+
+  // salvar tabela de tiers (faixas)
+  const rawTiers = (document.getElementById("cTiers")?.value || "").trim();
+  let parsed = [];
+  if(rawTiers){
+    rawTiers.split("\n").map(l=>l.trim()).filter(Boolean).forEach(line=>{
+      const parts = line.replace(":", "=").split("=").map(x=>x.trim());
+      if(parts.length < 2) return;
+      const km = num(parts[0]);
+      const fee = num(parts[1]);
+      if(km > 0 && fee >= 0) parsed.push({ km, fee });
+    });
+    parsed.sort((a,b)=>num(a.km)-num(b.km));
+    const uniq = [];
+    parsed.forEach(t=>{
+      const last = uniq[uniq.length-1];
+      if(last && num(last.km) === num(t.km)) last.fee = t.fee;
+      else uniq.push(t);
+    });
+    parsed = uniq;
+  }
+  state.config.deliveryTiers = parsed;
+
+  state.config.extraPerKmAfterMax = num(document.getElementById("cExtraAfter")?.value || "0");
+
+  saveState();
+  alert("Configurações salvas!");
+  renderCart();
+}
+function exportJSON(){
+  const data = JSON.stringify(state, null, 2);
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(data);
+  console.log("EXPORT JSON:\n", data);
+  alert("Exportado! (Copiado se o navegador permitir). Também deixei no console.");
+}
+function importJSON(){
+  const raw = prompt("Cole aqui o JSON exportado:");
+  if(!raw) return;
+  try{
+    const parsed = JSON.parse(raw);
+    if(!parsed.config || !Array.isArray(parsed.products)) throw new Error("inválido");
+
+    parsed.categories = parsed.categories || [...new Set(parsed.products.map(p=>p.cat))];
+    parsed.insumos = parsed.insumos || [];
+    parsed.compras = parsed.compras || [];
+    parsed.gastos = parsed.gastos || [];
+    parsed.fichas = parsed.fichas || {};
+    parsed.mesas = parsed.mesas || {};
+
+    parsed.config.adminPass = (parsed.config.adminPass || "1234").toString();
+    parsed.config.deliveryTiers = parsed.config.deliveryTiers || [];
+    parsed.config.extraPerKmAfterMax = (parsed.config.extraPerKmAfterMax ?? 0);
+
+    state = parsed;
+    saveState();
+    alert("Importado com sucesso!");
+    render();
+    hydrateSelectInsumos();
+    refreshAllAdminViews();
+  }catch(e){ alert("JSON inválido."); }
+}
+function resetAll(){
+  if(!confirm("Resetar tudo para o padrão?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+
+/* =========================================================
+   START
+========================================================= */
+saveState();
+render();
+renderFinalizeMode();
+updateSessionUI();
+</script>
+</body>
+</html>
